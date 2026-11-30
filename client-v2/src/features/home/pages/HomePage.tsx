@@ -210,7 +210,7 @@ export default function HomePage() {
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/70 bg-white/90 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl">
         <div className="mx-auto grid h-[68px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 sm:h-20 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-start gap-1.5 sm:gap-3">
+          <div className="hidden items-center justify-start gap-1.5 sm:flex sm:gap-3">
             <button
               type="button"
               onClick={() => navigate("/login")}
@@ -276,7 +276,7 @@ export default function HomePage() {
               <nav
                 id="mobile-navigation"
                 aria-label="التنقل للهاتف"
-                className="absolute right-0 top-full z-[60] mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl shadow-slate-900/10 sm:hidden"
+                className="fixed left-3 right-3 top-[76px] z-[60] flex flex-col gap-1 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl shadow-slate-900/10 sm:hidden"
               >
                 <button
                   type="button"
@@ -298,6 +298,30 @@ export default function HomePage() {
                   className="rounded-xl bg-blue-50 px-4 py-3 text-right text-sm font-bold text-blue-700 transition hover:bg-blue-100"
                 >
                   انضم إلينا
+                </button>
+
+                <div className="my-1 border-t border-slate-100" />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    navigate("/login");
+                  }}
+                  className="rounded-xl px-4 py-3 text-right text-sm font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+                >
+                  تسجيل الدخول
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    navigate("/register");
+                  }}
+                  className="rounded-xl bg-gradient-to-l from-blue-600 via-indigo-600 to-violet-600 px-4 py-3 text-right text-sm font-bold text-white shadow-md shadow-indigo-500/20 transition hover:opacity-95"
+                >
+                  إنشاء حساب
                 </button>
               </nav>
             )}
