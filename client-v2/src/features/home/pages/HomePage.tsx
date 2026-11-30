@@ -209,7 +209,7 @@ export default function HomePage() {
       {/* NAVBAR */}
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/70 bg-white/90 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl">
-        <div className="relative mx-auto grid h-[68px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 sm:h-20 sm:px-6 lg:px-8">
+        <div className="mx-auto grid h-[68px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 sm:h-20 sm:px-6 lg:px-8">
           <div className="hidden items-center justify-start gap-1.5 sm:flex sm:gap-3">
             <button
               type="button"
@@ -232,14 +232,14 @@ export default function HomePage() {
             type="button"
             onClick={() => navigate("/")}
             aria-label="UniShare"
-            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl p-1 transition hover:scale-[1.03] sm:static sm:translate-x-0 sm:translate-y-0"
+            className="flex items-center justify-center rounded-xl p-1 transition hover:scale-[1.03]"
           >
             <span className="scale-[0.57] sm:scale-100">
               <UniShareLogo />
             </span>
           </button>
 
-          <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-end sm:relative sm:right-auto sm:top-auto sm:translate-y-0">
+          <div className="relative flex items-center justify-end">
             <nav
               aria-label="التنقل الرئيسي"
               className="hidden items-center justify-end gap-2 sm:flex"
