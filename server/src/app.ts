@@ -7,6 +7,7 @@ import messagesRoutes from "./routes/messages.routes.js";
 import friendsRoutes from "./routes/friends.routes.js";
 import groupChatsRoutes from "./routes/groupChats.routes.js";
 import volunteerRoutes from "./routes/volunteer.routes.js";
+import registrationRoutes from "./routes/registration.routes.js";
 
 const app = express();
 
@@ -27,5 +28,11 @@ app.use("/api/group-chats", groupChatsRoutes);
 // =====================================================
 
 app.use("/api/volunteer", volunteerRoutes);
+
+// =====================================================
+// INVITATION REGISTRATION
+// =====================================================
+
+app.use("/api/registration", registrationRoutes);
 
 export default app;

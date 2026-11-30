@@ -1,3 +1,4 @@
+
 import { supabase } from "@/lib/supabaseClient";
 
 export interface Lesson {
@@ -22,33 +23,12 @@ export async function getLessonsBySubject(
     throw new Error("Subject ID is required.");
   }
 
-  /*
-   * =====================================================
-   * PUBLIC LESSON LIST
-   * =====================================================
-   *
-   * نستخدم RPC بدل القراءة المباشرة من جدول lessons
-   * لأن الزائر لا يملك صلاحية قراءة محتوى الدرس.
-   *
-   * الـ RPC يرجع:
-   * - id
-   * - subject_id
-   * - title
-   * - description
-   * - created_by
-   * - created_at
-   * - updated_at
-   *
-   * ولا يرجع content.
-   */
-
-  const { data, error } =
-    await supabase.rpc(
-      "get_public_lessons_by_subject",
-      {
-        p_subject_id: subjectId,
-      }
-    );
+  const { data, error } = await supabase.rpc(
+    "get_public_lessons_by_subject",
+    {
+      p_subject_id: subjectId,
+    }
+  );
 
   if (error) {
     console.error(
@@ -63,7 +43,7 @@ export async function getLessonsBySubject(
 }
 
 // =====================================================
-// GET SINGLE LESSON
+// GET SINGLE PUBLIC LESSON
 // =====================================================
 
 export async function getLessonById(
@@ -73,31 +53,27 @@ export async function getLessonById(
     throw new Error("Lesson ID is required.");
   }
 
-  const { data, error } = await supabase
-    .from("lessons")
-    .select(`
-      id,
-      subject_id,
-      title,
-      description,
-      content,
-      created_by,
-      created_at,
-      updated_at
-    `)
-    .eq("id", lessonId)
-    .maybeSingle();
+  const { data, error } = await supabase.rpc(
+    "get_public_lesson_by_id",
+    {
+      p_lesson_id: lessonId,
+    }
+  );
 
   if (error) {
     console.error(
-      "GET LESSON ERROR:",
+      "GET PUBLIC LESSON ERROR:",
       error
     );
 
     throw error;
   }
 
-  return data as Lesson | null;
+  const lessons = (data ?? []) as Lesson[];
+
+  return lessons.length > 0
+    ? lessons[0]
+    : null;
 }
 
 // =====================================================
@@ -119,10 +95,6 @@ export async function addLesson(
   if (!cleanTitle) {
     throw new Error("Lesson title is required.");
   }
-
-  // ===================================================
-  // Current User
-  // ===================================================
 
   const {
     data: {
@@ -155,8 +127,7 @@ export async function addLesson(
         description?.trim() || null,
       content:
         content?.trim() || null,
-      created_by:
-        user.id,
+      created_by: user.id,
     })
     .select(`
       id,
@@ -210,8 +181,7 @@ export async function updateLesson(
         description?.trim() || null,
       content:
         content?.trim() || null,
-      updated_at:
-        new Date().toISOString(),
+      updated_at: new Date().toISOString(),
     })
     .eq("id", lessonId)
     .select(`

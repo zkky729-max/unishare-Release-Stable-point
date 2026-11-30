@@ -1,3 +1,4 @@
+
 import { Routes, Route } from "react-router-dom";
 
 // =====================================================
@@ -20,6 +21,7 @@ import AdminDashboardPage from "../pages/AdminDashboardPage";
 import UsersManagementPage from "../pages/UsersManagementPage";
 import RoleHistoryPage from "../pages/RoleHistoryPage";
 import TestAdminPage from "../pages/TestAdminPage";
+import VolunteerApplicationsPage from "../pages/VolunteerApplicationsPage";
 
 import UniversitiesPage from "../pages/UniversitiesPage";
 import FacultiesManagementPage from "../pages/FacultiesManagementPage";
@@ -70,6 +72,15 @@ export default function AdminRoutes() {
           <Route
             path="users"
             element={<UsersManagementPage />}
+          />
+
+          {/* =================================================
+              VOLUNTEER APPLICATIONS
+          ================================================= */}
+
+          <Route
+            path="volunteer-applications"
+            element={<VolunteerApplicationsPage />}
           />
 
           {/* =================================================

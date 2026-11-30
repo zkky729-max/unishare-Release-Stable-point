@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   BookOpen,
@@ -5,7 +6,6 @@ import {
   Loader2,
   LockKeyhole,
   LogIn,
-  UserPlus,
 } from "lucide-react";
 
 import {
@@ -61,6 +61,7 @@ export default function LessonDetailsPage() {
       try {
         setLoading(true);
         setError(null);
+        setLesson(null);
 
         const {
           data: {
@@ -68,25 +69,14 @@ export default function LessonDetailsPage() {
           },
         } = await supabase.auth.getUser();
 
-        /*
-         * الزائر لا يتم جلب محتوى الدرس له.
-         */
-        if (!user) {
-          setIsAuthenticated(false);
-          setLesson(null);
-          setLoading(false);
-          return;
-        }
+        setIsAuthenticated(!!user);
 
-        setIsAuthenticated(true);
-
+        // جلب الدرس للزائر والعضو.
+        // Supabase يتحقق من صلاحية قراءة الدرس.
         const data =
           await getLessonById(lessonId);
 
         if (!data) {
-          setError(
-            "لم يتم العثور على هذا الدرس."
-          );
           setLesson(null);
           return;
         }
@@ -124,10 +114,6 @@ export default function LessonDetailsPage() {
     navigate(-1);
   }
 
-  function handleRegister() {
-    navigate("/register");
-  }
-
   function handleLogin() {
     navigate("/login");
   }
@@ -151,13 +137,11 @@ export default function LessonDetailsPage() {
     );
   }
 
-  /*
-   * =====================================================
-   * الزائر
-   * =====================================================
-   */
+  // =====================================================
+  // PRIVATE LESSON OR UNAVAILABLE LESSON FOR VISITORS
+  // =====================================================
 
-  if (!isAuthenticated) {
+  if (!lesson && !isAuthenticated && !error) {
     return (
       <div
         dir="rtl"
@@ -175,8 +159,6 @@ export default function LessonDetailsPage() {
           </button>
 
           <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-
-            {/* Header */}
 
             <div className="bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 px-6 py-8 text-white sm:px-8 lg:px-10">
 
@@ -202,8 +184,6 @@ export default function LessonDetailsPage() {
 
             </div>
 
-            {/* Body */}
-
             <div className="p-6 sm:p-8 lg:p-10">
 
               <section>
@@ -215,31 +195,22 @@ export default function LessonDetailsPage() {
                   </div>
 
                   <h2 className="text-2xl font-bold text-slate-800">
-                    أنشئ حسابًا لمشاهدة الدرس
+                    هذا الدرس غير متاح للزوار
                   </h2>
 
                   <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-slate-500">
-                    محتوى هذا الدرس متاح للمستخدمين
-                    المسجلين فقط. أنشئ حسابًا مجانيًا
-                    أو سجّل الدخول للوصول إلى محتوى
-                    الدرس.
+                    هذا الدرس غير منشور للعامة، أو أن
+                    الرابط غير متاح حالياً. يمكنك تسجيل
+                    الدخول إذا كنت عضواً في مجتمع UniShare
+                    ولديك صلاحية الوصول إلى هذا المحتوى.
                   </p>
 
-                  <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-
-                    <button
-                      type="button"
-                      onClick={handleRegister}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
-                    >
-                      <UserPlus className="h-4 w-4" />
-                      إنشاء حساب
-                    </button>
+                  <div className="mt-7 flex justify-center">
 
                     <button
                       type="button"
                       onClick={handleLogin}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
                     >
                       <LogIn className="h-4 w-4" />
                       تسجيل الدخول
@@ -259,6 +230,10 @@ export default function LessonDetailsPage() {
       </div>
     );
   }
+
+  // =====================================================
+  // LESSON ERROR OR NOT FOUND
+  // =====================================================
 
   if (error || !lesson) {
     return (
@@ -294,6 +269,10 @@ export default function LessonDetailsPage() {
       </div>
     );
   }
+
+  // =====================================================
+  // LESSON CONTENT
+  // =====================================================
 
   return (
     <div

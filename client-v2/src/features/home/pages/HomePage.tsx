@@ -1,5 +1,7 @@
 
 import {
+  Menu,
+  X,
   ArrowLeft,
   ArrowUpLeft,
   BookOpen,
@@ -22,6 +24,7 @@ import {
   BrainCircuit,
 } from "lucide-react";
 
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import UniShareLogo from "../../../components/brand/UniShareLogo";
 
@@ -91,6 +94,7 @@ const academicSteps = [
 
 export default function HomePage() {
   const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div
@@ -235,26 +239,69 @@ export default function HomePage() {
             </span>
           </button>
 
-          <nav
-            aria-label="التنقل الرئيسي"
-            className="hidden items-center justify-end gap-2 sm:flex"
-          >
-            <button
-              type="button"
-              onClick={() => navigate("/about")}
-              className="rounded-xl px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 sm:px-4 sm:text-sm"
+          <div className="relative flex items-center justify-end">
+            <nav
+              aria-label="التنقل الرئيسي"
+              className="hidden items-center justify-end gap-2 sm:flex"
             >
-              من نحن
-            </button>
+              <button
+                type="button"
+                onClick={() => navigate("/about")}
+                className="rounded-xl px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 sm:px-4 sm:text-sm"
+              >
+                من نحن
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate("/volunteer")}
+                className="rounded-xl bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-100 sm:px-4 sm:text-sm"
+              >
+                انضم إلينا
+              </button>
+            </nav>
 
             <button
               type="button"
-              onClick={() => navigate("/volunteer")}
-              className="rounded-xl bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-100 sm:px-4 sm:text-sm"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-blue-50 hover:text-blue-700 sm:hidden"
             >
-              انضم إلينا
+              {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
-          </nav>
+
+            {mobileMenuOpen && (
+              <nav
+                id="mobile-navigation"
+                aria-label="التنقل للهاتف"
+                className="absolute right-0 top-full z-[60] mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl shadow-slate-900/10 sm:hidden"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    navigate("/about");
+                  }}
+                  className="rounded-xl px-4 py-3 text-right text-sm font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+                >
+                  من نحن
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    navigate("/volunteer");
+                  }}
+                  className="rounded-xl bg-blue-50 px-4 py-3 text-right text-sm font-bold text-blue-700 transition hover:bg-blue-100"
+                >
+                  انضم إلينا
+                </button>
+              </nav>
+            )}
+          </div>
         </div>
       </header>
 

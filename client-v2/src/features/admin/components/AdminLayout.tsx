@@ -1,3 +1,4 @@
+
 import {
   LayoutDashboard,
   Users,
@@ -52,6 +53,12 @@ const navigation: NavigationItem[] = [
     label: "المستخدمون",
     icon: Users,
     path: "/admin/users",
+  },
+
+  {
+    label: "طلبات التطوع",
+    icon: ClipboardList,
+    path: "/admin/volunteer-applications",
   },
 
   {
