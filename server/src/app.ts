@@ -11,7 +11,18 @@ import registrationRoutes from "./routes/registration.routes.js";
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = [
+  "https://joinunishare.com",
+  "https://www.joinunishare.com",
+  "https://unishare-v1-release-client-v2.vercel.app",
+  "http://localhost:5173",
+];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
 
 app.use(express.json());
 
