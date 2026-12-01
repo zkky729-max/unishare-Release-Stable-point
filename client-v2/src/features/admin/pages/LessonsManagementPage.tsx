@@ -537,9 +537,9 @@ export default function LessonsManagementPage() {
       dir="rtl"
       style={{
         minHeight: "100vh",
-        background: "#f8fafc",
+        background: "var(--unishare-background)",
         padding: "32px",
-        color: "#111827",
+        color: "var(--unishare-text)",
         fontFamily: "Cairo, sans-serif",
       }}
     >
@@ -560,7 +560,7 @@ export default function LessonsManagementPage() {
               margin: 0,
               fontSize: "30px",
               fontWeight: 800,
-              color: "#0f172a",
+              color: "var(--unishare-text)",
             }}
           >
             إدارة الدروس
@@ -570,7 +570,7 @@ export default function LessonsManagementPage() {
             style={{
               margin: "8px 0 0",
               fontSize: "15px",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
             }}
           >
             إدارة وتنظيم الدروس داخل منصة
@@ -589,8 +589,8 @@ export default function LessonsManagementPage() {
               borderRadius: "12px",
               padding: "12px 20px",
               background:
-                "linear-gradient(135deg, #3b82f6, #6366f1)",
-              color: "#ffffff",
+                "linear-gradient(135deg, var(--unishare-blue), var(--unishare-indigo))",
+              color: "var(--unishare-surface)",
               fontSize: "15px",
               fontWeight: 700,
               cursor: "pointer",
@@ -612,9 +612,9 @@ export default function LessonsManagementPage() {
             marginBottom: "20px",
             padding: "14px 16px",
             borderRadius: "12px",
-            border: "1px solid #fecaca",
-            background: "#fef2f2",
-            color: "#b91c1c",
+            border: "1px solid var(--unishare-error-border)",
+            background: "var(--unishare-error-surface)",
+            color: "var(--unishare-error)",
             fontSize: "14px",
             fontWeight: 600,
           }}
@@ -626,8 +626,8 @@ export default function LessonsManagementPage() {
       {/* ACADEMIC HIERARCHY */}
       <div
         style={{
-          background: "#ffffff",
-          border: "1px solid #e5e7eb",
+          background: "var(--unishare-surface)",
+          border: "1px solid var(--unishare-border)",
           borderRadius: "16px",
           padding: "24px",
           marginBottom: "24px",
@@ -640,7 +640,7 @@ export default function LessonsManagementPage() {
             margin: "0 0 20px",
             fontSize: "19px",
             fontWeight: 800,
-            color: "#0f172a",
+            color: "var(--unishare-text)",
           }}
         >
           المسار الأكاديمي
@@ -663,7 +663,7 @@ export default function LessonsManagementPage() {
                 marginBottom: "8px",
                 fontSize: "14px",
                 fontWeight: 700,
-                color: "#374151",
+                color: "var(--unishare-text-secondary)",
               }}
             >
               الكلية
@@ -680,11 +680,11 @@ export default function LessonsManagementPage() {
               style={{
                 width: "100%",
                 boxSizing: "border-box",
-                border: "1px solid #d1d5db",
+                border: "1px solid var(--unishare-border-strong)",
                 borderRadius: "10px",
                 padding: "12px 14px",
-                background: "#ffffff",
-                color: "#111827",
+                background: "var(--unishare-surface)",
+                color: "var(--unishare-text)",
                 fontSize: "14px",
               }}
             >
@@ -712,7 +712,7 @@ export default function LessonsManagementPage() {
                 marginBottom: "8px",
                 fontSize: "14px",
                 fontWeight: 700,
-                color: "#374151",
+                color: "var(--unishare-text-secondary)",
               }}
             >
               التخصص
@@ -730,13 +730,13 @@ export default function LessonsManagementPage() {
               style={{
                 width: "100%",
                 boxSizing: "border-box",
-                border: "1px solid #d1d5db",
+                border: "1px solid var(--unishare-border-strong)",
                 borderRadius: "10px",
                 padding: "12px 14px",
                 background: !facultyId
-                  ? "#f1f5f9"
-                  : "#ffffff",
-                color: "#111827",
+                  ? "var(--unishare-surface-soft)"
+                  : "var(--unishare-surface)",
+                color: "var(--unishare-text)",
                 fontSize: "14px",
               }}
             >
@@ -766,7 +766,7 @@ export default function LessonsManagementPage() {
                 marginBottom: "8px",
                 fontSize: "14px",
                 fontWeight: 700,
-                color: "#374151",
+                color: "var(--unishare-text-secondary)",
               }}
             >
               المستوى
@@ -784,13 +784,13 @@ export default function LessonsManagementPage() {
               style={{
                 width: "100%",
                 boxSizing: "border-box",
-                border: "1px solid #d1d5db",
+                border: "1px solid var(--unishare-border-strong)",
                 borderRadius: "10px",
                 padding: "12px 14px",
                 background: !specialtyId
-                  ? "#f1f5f9"
-                  : "#ffffff",
-                color: "#111827",
+                  ? "var(--unishare-surface-soft)"
+                  : "var(--unishare-surface)",
+                color: "var(--unishare-text)",
                 fontSize: "14px",
               }}
             >
@@ -818,7 +818,7 @@ export default function LessonsManagementPage() {
                 marginBottom: "8px",
                 fontSize: "14px",
                 fontWeight: 700,
-                color: "#374151",
+                color: "var(--unishare-text-secondary)",
               }}
             >
               السداسي
@@ -836,13 +836,13 @@ export default function LessonsManagementPage() {
               style={{
                 width: "100%",
                 boxSizing: "border-box",
-                border: "1px solid #d1d5db",
+                border: "1px solid var(--unishare-border-strong)",
                 borderRadius: "10px",
                 padding: "12px 14px",
                 background: !levelId
-                  ? "#f1f5f9"
-                  : "#ffffff",
-                color: "#111827",
+                  ? "var(--unishare-surface-soft)"
+                  : "var(--unishare-surface)",
+                color: "var(--unishare-text)",
                 fontSize: "14px",
               }}
             >
@@ -872,7 +872,7 @@ export default function LessonsManagementPage() {
                 marginBottom: "8px",
                 fontSize: "14px",
                 fontWeight: 700,
-                color: "#374151",
+                color: "var(--unishare-text-secondary)",
               }}
             >
               المقياس
@@ -890,13 +890,13 @@ export default function LessonsManagementPage() {
               style={{
                 width: "100%",
                 boxSizing: "border-box",
-                border: "1px solid #d1d5db",
+                border: "1px solid var(--unishare-border-strong)",
                 borderRadius: "10px",
                 padding: "12px 14px",
                 background: !semesterId
-                  ? "#f1f5f9"
-                  : "#ffffff",
-                color: "#111827",
+                  ? "var(--unishare-surface-soft)"
+                  : "var(--unishare-surface)",
+                color: "var(--unishare-text)",
                 fontSize: "14px",
               }}
             >
@@ -924,7 +924,7 @@ export default function LessonsManagementPage() {
                 marginBottom: "8px",
                 fontSize: "14px",
                 fontWeight: 700,
-                color: "#374151",
+                color: "var(--unishare-text-secondary)",
               }}
             >
               المادة
@@ -942,13 +942,13 @@ export default function LessonsManagementPage() {
               style={{
                 width: "100%",
                 boxSizing: "border-box",
-                border: "1px solid #d1d5db",
+                border: "1px solid var(--unishare-border-strong)",
                 borderRadius: "10px",
                 padding: "12px 14px",
                 background: !moduleId
-                  ? "#f1f5f9"
-                  : "#ffffff",
-                color: "#111827",
+                  ? "var(--unishare-surface-soft)"
+                  : "var(--unishare-surface)",
+                color: "var(--unishare-text)",
                 fontSize: "14px",
               }}
             >
@@ -972,7 +972,7 @@ export default function LessonsManagementPage() {
           <div
             style={{
               marginTop: "16px",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
               fontSize: "13px",
             }}
           >
@@ -986,8 +986,8 @@ export default function LessonsManagementPage() {
         <div
           style={{
             background:
-              "linear-gradient(135deg, #eff6ff, #eef2ff)",
-            border: "1px solid #bfdbfe",
+              "linear-gradient(135deg, var(--unishare-info-surface), var(--unishare-indigo-surface))",
+            border: "1px solid var(--unishare-info-border)",
             borderRadius: "14px",
             padding: "16px 20px",
             marginBottom: "24px",
@@ -996,7 +996,7 @@ export default function LessonsManagementPage() {
           <div
             style={{
               fontSize: "13px",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
               marginBottom: "4px",
             }}
           >
@@ -1007,7 +1007,7 @@ export default function LessonsManagementPage() {
             style={{
               fontSize: "18px",
               fontWeight: 800,
-              color: "#1e3a8a",
+              color: "var(--unishare-info)",
             }}
           >
             {
@@ -1024,8 +1024,8 @@ export default function LessonsManagementPage() {
       {showForm && subjectId && (
         <div
           style={{
-            background: "#ffffff",
-            border: "1px solid #e5e7eb",
+            background: "var(--unishare-surface)",
+            border: "1px solid var(--unishare-border)",
             borderRadius: "16px",
             padding: "24px",
             marginBottom: "24px",
@@ -1038,7 +1038,7 @@ export default function LessonsManagementPage() {
               margin: "0 0 20px",
               fontSize: "20px",
               fontWeight: 700,
-              color: "#0f172a",
+              color: "var(--unishare-text)",
             }}
           >
             إضافة درس جديد
@@ -1059,7 +1059,7 @@ export default function LessonsManagementPage() {
                   marginBottom: "8px",
                   fontSize: "14px",
                   fontWeight: 700,
-                  color: "#374151",
+                  color: "var(--unishare-text-secondary)",
                 }}
               >
                 عنوان الدرس
@@ -1078,13 +1078,13 @@ export default function LessonsManagementPage() {
                   width: "100%",
                   boxSizing: "border-box",
                   border:
-                    "1px solid #d1d5db",
+                    "1px solid var(--unishare-border-strong)",
                   borderRadius: "10px",
                   padding: "12px 14px",
                   outline: "none",
                   fontSize: "15px",
-                  background: "#ffffff",
-                  color: "#111827",
+                  background: "var(--unishare-surface)",
+                  color: "var(--unishare-text)",
                 }}
               />
             </div>
@@ -1098,7 +1098,7 @@ export default function LessonsManagementPage() {
                   marginBottom: "8px",
                   fontSize: "14px",
                   fontWeight: 700,
-                  color: "#374151",
+                  color: "var(--unishare-text-secondary)",
                 }}
               >
                 وصف الدرس
@@ -1118,14 +1118,14 @@ export default function LessonsManagementPage() {
                   width: "100%",
                   boxSizing: "border-box",
                   border:
-                    "1px solid #d1d5db",
+                    "1px solid var(--unishare-border-strong)",
                   borderRadius: "10px",
                   padding: "12px 14px",
                   outline: "none",
                   resize: "vertical",
                   fontSize: "15px",
-                  background: "#ffffff",
-                  color: "#111827",
+                  background: "var(--unishare-surface)",
+                  color: "var(--unishare-text)",
                 }}
               />
             </div>
@@ -1139,7 +1139,7 @@ export default function LessonsManagementPage() {
                   marginBottom: "8px",
                   fontSize: "14px",
                   fontWeight: 700,
-                  color: "#374151",
+                  color: "var(--unishare-text-secondary)",
                 }}
               >
                 محتوى الدرس
@@ -1159,14 +1159,14 @@ export default function LessonsManagementPage() {
                   width: "100%",
                   boxSizing: "border-box",
                   border:
-                    "1px solid #d1d5db",
+                    "1px solid var(--unishare-border-strong)",
                   borderRadius: "10px",
                   padding: "12px 14px",
                   outline: "none",
                   resize: "vertical",
                   fontSize: "15px",
-                  background: "#ffffff",
-                  color: "#111827",
+                  background: "var(--unishare-surface)",
+                  color: "var(--unishare-text)",
                   lineHeight: 1.8,
                 }}
               />
@@ -1183,9 +1183,9 @@ export default function LessonsManagementPage() {
                   borderRadius: "10px",
                   padding: "11px 20px",
                   background: saving
-                    ? "#94a3b8"
-                    : "#3b82f6",
-                  color: "#ffffff",
+                    ? "var(--unishare-placeholder)"
+                    : "var(--unishare-action)",
+                  color: "var(--unishare-surface)",
                   fontSize: "14px",
                   fontWeight: 700,
                   cursor: saving
@@ -1215,9 +1215,9 @@ export default function LessonsManagementPage() {
         >
           <div
             style={{
-              background: "#ffffff",
+              background: "var(--unishare-surface)",
               border:
-                "1px solid #e5e7eb",
+                "1px solid var(--unishare-border)",
               borderRadius: "14px",
               padding: "20px",
             }}
@@ -1225,7 +1225,7 @@ export default function LessonsManagementPage() {
             <div
               style={{
                 fontSize: "13px",
-                color: "#64748b",
+                color: "var(--unishare-muted)",
                 marginBottom: "8px",
               }}
             >
@@ -1236,7 +1236,7 @@ export default function LessonsManagementPage() {
               style={{
                 fontSize: "28px",
                 fontWeight: 800,
-                color: "#0f172a",
+                color: "var(--unishare-text)",
               }}
             >
               {lessons.length}
@@ -1245,9 +1245,9 @@ export default function LessonsManagementPage() {
 
           <div
             style={{
-              background: "#ffffff",
+              background: "var(--unishare-surface)",
               border:
-                "1px solid #e5e7eb",
+                "1px solid var(--unishare-border)",
               borderRadius: "14px",
               padding: "20px",
             }}
@@ -1255,7 +1255,7 @@ export default function LessonsManagementPage() {
             <div
               style={{
                 fontSize: "13px",
-                color: "#64748b",
+                color: "var(--unishare-muted)",
                 marginBottom: "8px",
               }}
             >
@@ -1266,7 +1266,7 @@ export default function LessonsManagementPage() {
               style={{
                 fontSize: "28px",
                 fontWeight: 800,
-                color: "#16a34a",
+                color: "var(--unishare-success)",
               }}
             >
               {lessons.length}
@@ -1278,9 +1278,9 @@ export default function LessonsManagementPage() {
       {/* LESSONS LIST */}
       <div
         style={{
-          background: "#ffffff",
+          background: "var(--unishare-surface)",
           border:
-            "1px solid #e5e7eb",
+            "1px solid var(--unishare-border)",
           borderRadius: "16px",
           overflow: "hidden",
         }}
@@ -1289,7 +1289,7 @@ export default function LessonsManagementPage() {
           style={{
             padding: "20px 24px",
             borderBottom:
-              "1px solid #e5e7eb",
+              "1px solid var(--unishare-border)",
           }}
         >
           <h2
@@ -1297,7 +1297,7 @@ export default function LessonsManagementPage() {
               margin: 0,
               fontSize: "19px",
               fontWeight: 700,
-              color: "#0f172a",
+              color: "var(--unishare-text)",
             }}
           >
             قائمة الدروس
@@ -1309,7 +1309,7 @@ export default function LessonsManagementPage() {
             style={{
               padding: "60px 20px",
               textAlign: "center",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
             }}
           >
             <div
@@ -1324,7 +1324,7 @@ export default function LessonsManagementPage() {
             <h3
               style={{
                 margin: "0 0 8px",
-                color: "#334155",
+                color: "var(--unishare-text-secondary)",
                 fontSize: "18px",
               }}
             >
@@ -1347,7 +1347,7 @@ export default function LessonsManagementPage() {
             style={{
               padding: "60px 20px",
               textAlign: "center",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
             }}
           >
             <div
@@ -1373,7 +1373,7 @@ export default function LessonsManagementPage() {
             style={{
               padding: "60px 20px",
               textAlign: "center",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
             }}
           >
             <div
@@ -1388,7 +1388,7 @@ export default function LessonsManagementPage() {
             <h3
               style={{
                 margin: "0 0 8px",
-                color: "#334155",
+                color: "var(--unishare-text-secondary)",
                 fontSize: "18px",
               }}
             >
@@ -1413,7 +1413,7 @@ export default function LessonsManagementPage() {
                 style={{
                   padding: "20px 24px",
                   borderBottom:
-                    "1px solid #f1f5f9",
+                    "1px solid var(--unishare-surface-soft)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent:
@@ -1433,7 +1433,7 @@ export default function LessonsManagementPage() {
                       margin: "0 0 6px",
                       fontSize: "17px",
                       fontWeight: 700,
-                      color: "#0f172a",
+                      color: "var(--unishare-text)",
                     }}
                   >
                     {lesson.title}
@@ -1444,7 +1444,7 @@ export default function LessonsManagementPage() {
                       style={{
                         margin: "0 0 8px",
                         fontSize: "14px",
-                        color: "#64748b",
+                        color: "var(--unishare-muted)",
                       }}
                     >
                       {lesson.description}
@@ -1456,7 +1456,7 @@ export default function LessonsManagementPage() {
                       style={{
                         margin: 0,
                         fontSize: "13px",
-                        color: "#94a3b8",
+                        color: "var(--unishare-placeholder)",
                         whiteSpace:
                           "pre-wrap",
                         maxWidth: "800px",
@@ -1486,8 +1486,8 @@ export default function LessonsManagementPage() {
                         "5px 10px",
                       borderRadius:
                         "999px",
-                      background: "#dcfce7",
-                      color: "#166534",
+                      background: "var(--unishare-success-surface)",
+                      color: "var(--unishare-success-text)",
                       fontSize: "12px",
                       fontWeight: 700,
                     }}
@@ -1508,16 +1508,16 @@ export default function LessonsManagementPage() {
                     }
                     style={{
                       border:
-                        "1px solid #fecaca",
+                        "1px solid var(--unishare-error-border)",
                       borderRadius: "9px",
                       padding:
                         "8px 12px",
                       background:
                         deletingId ===
                         lesson.id
-                          ? "#f8fafc"
-                          : "#ffffff",
-                      color: "#dc2626",
+                          ? "var(--unishare-background)"
+                          : "var(--unishare-surface)",
+                      color: "var(--unishare-error)",
                       fontSize: "13px",
                       fontWeight: 600,
                       cursor:

@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   Building2,
@@ -15,6 +16,7 @@ import {
 } from "lucide-react";
 
 import {
+  useCallback,
   useEffect,
   useMemo,
   useState,
@@ -96,7 +98,7 @@ export default function DepartmentsPage() {
   // Load Departments
   // =================================================
 
-  async function loadDepartments() {
+  const loadDepartments = useCallback(async () => {
     if (!facultyId) {
       setError("لم يتم تحديد الكلية.");
       setDepartments([]);
@@ -126,11 +128,11 @@ export default function DepartmentsPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [facultyId]);
 
   useEffect(() => {
     void loadDepartments();
-  }, [facultyId]);
+  }, [loadDepartments]);
 
   // =================================================
   // Search

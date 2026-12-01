@@ -133,7 +133,7 @@ router.post(
 router.get("/users", getUsers);
 router.get("/users/:userId", getUser);
 router.get("/stats", getStats);
-router.put("/users/:userId/role", updateUserRole);
+router.patch("/users/:userId/role", updateUserRole);
 router.delete("/users/:userId", deleteUser);
 
 // =====================================================

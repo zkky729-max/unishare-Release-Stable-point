@@ -18,9 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import {
-  useAuth,
-} from "../../features/auth/context/AuthContext";
+import { useAuth } from "../../features/auth/context/useAuth";
 
 import UniShareLogo from "../brand/UniShareLogo";
 
@@ -508,7 +506,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
 
             <div className="relative shrink-0">
               {avatar ? (
-                <img
+                <img loading="lazy" decoding="async"
                   src={avatar}
                   alt={displayName}
                   className="

@@ -208,9 +208,9 @@ export default function AboutPage() {
   const navigate = useNavigate();
 
   return (
-    <main dir="rtl" className="min-h-screen overflow-hidden bg-[#07152f] text-white">
+    <main dir="rtl" className="min-h-screen overflow-hidden bg-[var(--unishare-navy)] text-white">
       {/* Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07152f]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[var(--unishare-navy)]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <button type="button" onClick={() => navigate("/")} aria-label="العودة إلى الرئيسية">
             <UniShareLogo />
@@ -248,7 +248,7 @@ export default function AboutPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-[#07152f] text-white">
+      <section className="relative isolate overflow-hidden bg-[var(--unishare-navy)] text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_20%,rgba(34,211,238,0.20),transparent_30%),radial-gradient(circle_at_85%_70%,rgba(99,102,241,0.30),transparent_35%)]" />
         <div className="absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full border border-cyan-300/10" />
         <div className="absolute -left-12 top-22 -z-10 h-48 w-48 rounded-full border border-violet-300/10" />
@@ -260,11 +260,11 @@ export default function AboutPage() {
               تعرّف على UniShare
             </div>
             <h1 className="max-w-3xl text-4xl font-black leading-[1.35] tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="text-[#00E5FF]">معاً نبني تجربة</span>
+              <span className="text-[var(--unishare-cyan)]">معاً نبني تجربة</span>
               <span className="block bg-gradient-to-l from-cyan-300 via-blue-300 to-violet-300 bg-clip-text text-transparent">
                 جامعية أكثر تعاوناً
               </span>
-              <span className="text-[#00E5FF]">ومعرفة بلا حدود</span>
+              <span className="text-[var(--unishare-cyan)]">ومعرفة بلا حدود</span>
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg sm:leading-9">
               UniShare منظومة مجتمعية وتقنية وأكاديمية تجمع الطلبة والأساتذة والمطورين
@@ -335,31 +335,31 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          <article className="rounded-3xl border border-white/10 bg-[#0d1b35] p-7 shadow-sm">
+          <article className="rounded-3xl border border-white/10 bg-[var(--unishare-navy-deep)] p-7 shadow-sm">
             <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-300">
               <Compass size={24} />
             </div>
-            <h3 className="text-xl font-extrabold text-[#00E5FF]">من الفكرة إلى التعاون</h3>
+            <h3 className="text-xl font-extrabold text-[var(--unishare-cyan)]">من الفكرة إلى التعاون</h3>
             <p className="mt-3 text-sm leading-7 text-slate-300">
               نعمل على تحويل التحديات التي يواجهها الطالب في الوصول إلى المعرفة
               وتنظيمها إلى فرص للتعاون والعمل المشترك.
             </p>
           </article>
-          <article className="rounded-3xl border border-white/10 bg-[#0d1b35] p-7 shadow-sm">
+          <article className="rounded-3xl border border-white/10 bg-[var(--unishare-navy-deep)] p-7 shadow-sm">
             <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 text-violet-300">
               <MessageCircle size={24} />
             </div>
-            <h3 className="text-xl font-extrabold text-[#00E5FF]">الأستاذ شريك أساسي</h3>
+            <h3 className="text-xl font-extrabold text-[var(--unishare-cyan)]">الأستاذ شريك أساسي</h3>
             <p className="mt-3 text-sm leading-7 text-slate-300">
               نؤمن بأن تطوير المحتوى الأكاديمي يبدأ بالتعاون مع الأستاذ، وفهم
               برنامج مادته ومنهجيتها واحتياجات طلبته.
             </p>
           </article>
-          <article className="rounded-3xl border border-white/10 bg-[#0d1b35] p-7 shadow-sm">
+          <article className="rounded-3xl border border-white/10 bg-[var(--unishare-navy-deep)] p-7 shadow-sm">
             <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-300">
               <BrainCircuit size={24} />
             </div>
-            <h3 className="text-xl font-extrabold text-[#00E5FF]">التقنية في خدمة المعرفة</h3>
+            <h3 className="text-xl font-extrabold text-[var(--unishare-cyan)]">التقنية في خدمة المعرفة</h3>
             <p className="mt-3 text-sm leading-7 text-slate-300">
               نستفيد من التقنيات الحديثة والذكاء الاصطناعي للمساعدة في معالجة
               المحتوى، مع إبقاء المراجعة البشرية والجودة في صميم العمل.
@@ -369,7 +369,7 @@ export default function AboutPage() {
       </section>
 
       {/* Vision and mission */}
-      <section className="bg-[#0d1b35] py-20 lg:py-24">
+      <section className="bg-[var(--unishare-navy-deep)] py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <article className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-700 to-indigo-800 p-8 text-white sm:p-10">
             <div className="absolute -left-10 -top-10 h-48 w-48 rounded-full border border-white/10" />
@@ -415,11 +415,11 @@ export default function AboutPage() {
           {values.map((value) => {
             const Icon = value.icon;
             return (
-              <article key={value.title} className="rounded-3xl border border-white/10 bg-[#0d1b35] p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20">
+              <article key={value.title} className="rounded-3xl border border-white/10 bg-[var(--unishare-navy-deep)] p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20">
                 <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${value.color} text-white shadow-lg`}>
                   <Icon size={23} />
                 </div>
-                <h3 className="text-lg font-extrabold text-[#00E5FF]">{value.title}</h3>
+                <h3 className="text-lg font-extrabold text-[var(--unishare-cyan)]">{value.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-300">{value.description}</p>
               </article>
             );
@@ -428,11 +428,11 @@ export default function AboutPage() {
       </section>
 
       {/* What makes us different */}
-      <section className="bg-[#07152f] py-20 text-white lg:py-24">
+      <section className="bg-[var(--unishare-navy)] py-20 text-white lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-8">
           <div>
             <span className="text-sm font-extrabold text-cyan-300">طريقتنا في العمل</span>
-            <h2 className="mt-3 text-3xl font-black leading-tight text-[#00E5FF] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black leading-tight text-[var(--unishare-cyan)] sm:text-4xl">
               ما الذي يجعل تجربة UniShare مختلفة؟
             </h2>
             <p className="mt-5 text-base leading-8 text-slate-300">
@@ -481,14 +481,14 @@ export default function AboutPage() {
             const Icon = team.icon;
             const colors = colorClasses[team.color];
             return (
-              <article key={team.number} className={`rounded-3xl border border-white/10 bg-[#0d1b35] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${colors.border}`}>
+              <article key={team.number} className={`rounded-3xl border border-white/10 bg-[var(--unishare-navy-deep)] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${colors.border}`}>
                 <div className="flex items-center justify-between">
                   <span className={`text-xs font-black ${colors.number}`}>{team.number}</span>
                   <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${colors.icon}`}>
                     <Icon size={22} />
                   </div>
                 </div>
-                <h3 className="mt-5 text-base font-black leading-7 text-[#00E5FF]">{team.title}</h3>
+                <h3 className="mt-5 text-base font-black leading-7 text-[var(--unishare-cyan)]">{team.title}</h3>
                 <p className="mt-1 text-xs font-bold text-slate-400">{team.subtitle}</p>
                 <p className="mt-4 text-xs leading-6 text-slate-300">{team.description}</p>
               </article>
@@ -497,10 +497,10 @@ export default function AboutPage() {
         </div>
 
         <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-dashed border-white/15 bg-white/[0.06] px-6 py-5 text-center">
-          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0d1b35] text-slate-300 shadow-sm">
+          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--unishare-navy-deep)] text-slate-300 shadow-sm">
             <Users size={21} />
           </div>
-          <h3 className="font-extrabold text-[#00E5FF]">الأعضاء والمتعاونون</h3>
+          <h3 className="font-extrabold text-[var(--unishare-cyan)]">الأعضاء والمتعاونون</h3>
           <p className="mt-2 text-sm leading-7 text-slate-300">
             يساهمون في أعمال الفرق والمشاريع، ويتعاونون مع قادة الفرق والإدارة لتحقيق أهداف المجتمع.
           </p>
@@ -508,7 +508,7 @@ export default function AboutPage() {
       </section>
 
       {/* What we offer */}
-      <section className="bg-[#0d1b35] py-20 lg:py-24">
+      <section className="bg-[var(--unishare-navy-deep)] py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="text-sm font-extrabold text-blue-300">مجالات عملنا</span>
@@ -521,14 +521,14 @@ export default function AboutPage() {
             {offerings.map((item, index) => {
               const Icon = item.icon;
               return (
-                <article key={item.title} className="group rounded-3xl border border-white/10 bg-[#0d1b35] p-7 transition hover:-translate-y-1 hover:border-blue-400/40 hover:bg-[#0d1b35] hover:shadow-xl hover:shadow-blue-950/5">
+                <article key={item.title} className="group rounded-3xl border border-white/10 bg-[var(--unishare-navy-deep)] p-7 transition hover:-translate-y-1 hover:border-blue-400/40 hover:bg-[var(--unishare-navy-deep)] hover:shadow-xl hover:shadow-blue-950/5">
                   <div className="flex items-center justify-between">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-300 transition group-hover:bg-blue-600 group-hover:text-white">
                       <Icon size={24} />
                     </div>
                     <span className="text-sm font-black text-slate-300">0{index + 1}</span>
                   </div>
-                  <h3 className="mt-6 text-lg font-black text-[#00E5FF]">{item.title}</h3>
+                  <h3 className="mt-6 text-lg font-black text-[var(--unishare-cyan)]">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
                 </article>
               );
@@ -578,7 +578,7 @@ export default function AboutPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 bg-[#0d1b35]">
+      <footer className="border-t border-white/10 bg-[var(--unishare-navy-deep)]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 py-8 text-center sm:px-6 md:flex-row md:text-right lg:px-8">
           <button type="button" onClick={() => navigate("/")} aria-label="UniShare - الرئيسية">
             <UniShareLogo />

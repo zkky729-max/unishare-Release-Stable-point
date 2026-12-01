@@ -20,7 +20,6 @@ import AdminLayout from "../components/AdminLayout";
 import AdminDashboardPage from "../pages/AdminDashboardPage";
 import UsersManagementPage from "../pages/UsersManagementPage";
 import RoleHistoryPage from "../pages/RoleHistoryPage";
-import TestAdminPage from "../pages/TestAdminPage";
 import VolunteerApplicationsPage from "../pages/VolunteerApplicationsPage";
 
 import UniversitiesPage from "../pages/UniversitiesPage";
@@ -180,15 +179,6 @@ export default function AdminRoutes() {
           <Route
             path="lessons"
             element={<LessonsManagementPage />}
-          />
-
-          {/* =================================================
-              TEST
-          ================================================= */}
-
-          <Route
-            path="test"
-            element={<TestAdminPage />}
           />
 
         </Route>

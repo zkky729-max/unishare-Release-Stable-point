@@ -1,5 +1,6 @@
 
 import {
+  useCallback,
   useEffect,
   useState,
 } from "react";
@@ -24,9 +25,7 @@ import {
   MapPin,
 } from "lucide-react";
 
-import {
-  useAuth,
-} from "../../auth/context/AuthContext";
+import { useAuth } from "../../auth/context/useAuth";
 
 import {
   supabase,
@@ -88,142 +87,143 @@ export default function Dashboard() {
   // Load Dashboard Data
   // =====================================================
 
-  useEffect(() => {
-    if (!profile) {
-      setAcademicLoading(false);
-      setPostsLoading(false);
-      return;
-    }
+  const loadDashboardData = useCallback(
+    async () => {
+      if (!profile) {
+        setAcademicLoading(false);
+        setPostsLoading(false);
+        return;
+      }
 
-    loadDashboardData();
-  }, [profile]);
+      setAcademicLoading(true);
+      setPostsLoading(true);
 
-  async function loadDashboardData() {
-    if (!profile) return;
+      try {
+        let universityId: string | null = null;
+        let universityName: string | null = null;
+        let facultyName: string | null = null;
+        let specialtyName: string | null = null;
 
-    setAcademicLoading(true);
-    setPostsLoading(true);
-
-    try {
-      let universityId: string | null = null;
-      let universityName: string | null = null;
-      let facultyName: string | null = null;
-      let specialtyName: string | null = null;
-
-      // Faculty
-      if (profile.faculty_id) {
-        const {
-          data: faculty,
-          error: facultyError,
-        } = await supabase
-          .from("faculties")
-          .select("name, university_id")
-          .eq("id", profile.faculty_id)
-          .maybeSingle();
-
-        if (facultyError) {
-          console.error(
-            "Dashboard faculty error:",
-            facultyError
-          );
-        }
-
-        facultyName = faculty?.name ?? null;
-        universityId = faculty?.university_id ?? null;
-
-        // University
-        if (universityId) {
+        // Faculty
+        if (profile.faculty_id) {
           const {
-            data: university,
-            error: universityError,
+            data: faculty,
+            error: facultyError,
           } = await supabase
-            .from("universities")
-            .select("name")
-            .eq("id", universityId)
+            .from("faculties")
+            .select("name, university_id")
+            .eq("id", profile.faculty_id)
             .maybeSingle();
 
-          if (universityError) {
+          if (facultyError) {
             console.error(
-              "Dashboard university error:",
-              universityError
+              "Dashboard faculty error:",
+              facultyError
             );
           }
 
-          universityName = university?.name ?? null;
-        }
-      }
+          facultyName = faculty?.name ?? null;
+          universityId = faculty?.university_id ?? null;
 
-      // Specialty
-      if (profile.specialty_id) {
-        const {
-          data: specialty,
-          error: specialtyError,
-        } = await supabase
-          .from("specialties")
-          .select("name")
-          .eq("id", profile.specialty_id)
-          .maybeSingle();
+          // University
+          if (universityId) {
+            const {
+              data: university,
+              error: universityError,
+            } = await supabase
+              .from("universities")
+              .select("name")
+              .eq("id", universityId)
+              .maybeSingle();
 
-        if (specialtyError) {
-          console.error(
-            "Dashboard specialty error:",
-            specialtyError
-          );
-        }
-
-        specialtyName = specialty?.name ?? null;
-      }
-
-      // Save Academic Data
-      setAcademic({
-        universityId,
-        universityName,
-        facultyName,
-        specialtyName,
-      });
-
-      // University Posts
-      if (universityId) {
-        try {
-          const posts = await getPosts(
-            "all",
-            {
-              universityId,
-              limit: 5,
+            if (universityError) {
+              console.error(
+                "Dashboard university error:",
+                universityError
+              );
             }
-          );
 
-          setUniversityPosts(posts);
-        } catch (error) {
-          console.error(
-            "Dashboard university posts error:",
-            error
-          );
+            universityName = university?.name ?? null;
+          }
+        }
 
+        // Specialty
+        if (profile.specialty_id) {
+          const {
+            data: specialty,
+            error: specialtyError,
+          } = await supabase
+            .from("specialties")
+            .select("name")
+            .eq("id", profile.specialty_id)
+            .maybeSingle();
+
+          if (specialtyError) {
+            console.error(
+              "Dashboard specialty error:",
+              specialtyError
+            );
+          }
+
+          specialtyName = specialty?.name ?? null;
+        }
+
+        // Save Academic Data
+        setAcademic({
+          universityId,
+          universityName,
+          facultyName,
+          specialtyName,
+        });
+
+        // University Posts
+        if (universityId) {
+          try {
+            const posts = await getPosts(
+              "all",
+              {
+                universityId,
+                limit: 5,
+              }
+            );
+
+            setUniversityPosts(posts);
+          } catch (error) {
+            console.error(
+              "Dashboard university posts error:",
+              error
+            );
+
+            setUniversityPosts([]);
+          }
+        } else {
           setUniversityPosts([]);
         }
-      } else {
+      } catch (error) {
+        console.error(
+          "Dashboard loading error:",
+          error
+        );
+
+        setAcademic({
+          universityId: null,
+          universityName: null,
+          facultyName: null,
+          specialtyName: null,
+        });
+
         setUniversityPosts([]);
+      } finally {
+        setAcademicLoading(false);
+        setPostsLoading(false);
       }
-    } catch (error) {
-      console.error(
-        "Dashboard loading error:",
-        error
-      );
+    },
+    [profile]
+  );
 
-      setAcademic({
-        universityId: null,
-        universityName: null,
-        facultyName: null,
-        specialtyName: null,
-      });
-
-      setUniversityPosts([]);
-    } finally {
-      setAcademicLoading(false);
-      setPostsLoading(false);
-    }
-  }
+  useEffect(() => {
+    void loadDashboardData();
+  }, [loadDashboardData]);
 
   // =====================================================
   // Logout

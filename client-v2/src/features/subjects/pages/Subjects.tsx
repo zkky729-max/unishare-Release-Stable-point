@@ -1,4 +1,9 @@
-import { useEffect, useState } from "react";
+
+import {
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 import { useParams } from "react-router-dom";
 
 import {
@@ -25,7 +30,7 @@ export default function Subjects() {
   const [error, setError] =
     useState<string | null>(null);
 
-  async function load() {
+  const load = useCallback(async () => {
     if (!moduleId) {
       setError("Module ID is missing.");
       setLoading(false);
@@ -51,15 +56,15 @@ export default function Subjects() {
           : "Failed to load subjects."
       );
     }
-  }
+  }, [moduleId]);
 
   useEffect(() => {
     setLoading(true);
 
-    load().finally(() => {
+    void load().finally(() => {
       setLoading(false);
     });
-  }, [moduleId]);
+  }, [load]);
 
   async function handleDelete(
     subjectId: string
@@ -100,7 +105,6 @@ export default function Subjects() {
     return (
       <div className="p-6">
         <div className="rounded-xl border border-red-200 bg-red-50 p-6">
-
           <h2 className="mb-2 text-lg font-semibold text-red-700">
             Error loading subjects
           </h2>
@@ -113,7 +117,6 @@ export default function Subjects() {
             Module ID:{" "}
             {moduleId ?? "missing"}
           </p>
-
         </div>
       </div>
     );
@@ -141,9 +144,7 @@ export default function Subjects() {
       {/* Subjects */}
 
       {subjects.length === 0 ? (
-
         <div className="rounded-xl border bg-white p-8 text-center shadow-sm">
-
           <h2 className="text-lg font-semibold text-gray-700">
             No subjects found
           </h2>
@@ -152,20 +153,14 @@ export default function Subjects() {
             There are no subjects associated
             with this module.
           </p>
-
         </div>
-
       ) : (
-
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-
           {subjects.map((subject) => (
-
             <div
               key={subject.id}
               className="rounded-xl border bg-white p-5 shadow-sm"
             >
-
               <h2 className="text-lg font-semibold text-gray-800">
                 {subject.name}
               </h2>
@@ -185,15 +180,10 @@ export default function Subjects() {
               >
                 Delete
               </button>
-
             </div>
-
           ))}
-
         </div>
-
       )}
-
     </div>
   );
 }

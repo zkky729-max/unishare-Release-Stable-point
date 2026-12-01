@@ -11,9 +11,7 @@ export interface AdminUser {
 
   avatar_url: string | null;
 
-  avatar_id: string | null;
 
-  avatar_type: string | null;
 
   bio: string | null;
 

@@ -419,7 +419,7 @@ export default function MessagesPage() {
                       <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500/10 to-violet-500/10 ring-1 ring-border/60 transition duration-200 group-hover:ring-blue-500/40">
 
                         {conversation.other_user_avatar_url ? (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={conversation.other_user_avatar_url}
                             alt={displayName}
                             className="pointer-events-none h-full w-full object-cover"

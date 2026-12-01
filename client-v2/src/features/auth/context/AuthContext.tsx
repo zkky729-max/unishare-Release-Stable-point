@@ -1,52 +1,25 @@
+
 import {
-  createContext,
-  useContext,
   useEffect,
   useState,
 } from "react";
 
 import type { ReactNode } from "react";
-import type { User } from "@supabase/supabase-js";
 
 import { supabase } from "../../../lib/supabaseClient";
-import type { UserRole } from "../../../types/roles";
 
-export interface Profile {
-  id: string;
-  user_id: string;
+import {
+  AuthContext,
+} from "./AuthContextValue";
 
-  full_name: string | null;
-  username: string | null;
+import type {
+  Profile,
+} from "./AuthContextValue";
 
-  avatar_url: string | null;
-  avatar_id: string | null;
-  avatar_type: string | null;
-
-  bio: string | null;
-  age: number | null;
-
-  faculty_id: string | null;
-  specialty_id: string | null;
-  level_id: string | null;
-  semester_id: string | null;
-  module_id: string | null;
-
-  role: UserRole;
-
-  created_at: string;
-}
-
-interface AuthContextType {
-  user: User | null;
-  profile: Profile | null;
-  loading: boolean;
-
-  signOut: () => Promise<void>;
-  reloadProfile: () => Promise<void>;
-}
-
-const AuthContext =
-  createContext<AuthContextType | undefined>(undefined);
+export type {
+  Profile,
+  AuthContextType,
+} from "./AuthContextValue";
 
 interface Props {
   children: ReactNode;
@@ -56,7 +29,7 @@ export function AuthProvider({
   children,
 }: Props) {
   const [user, setUser] =
-    useState<User | null>(null);
+    useState<import("@supabase/supabase-js").User | null>(null);
 
   const [profile, setProfile] =
     useState<Profile | null>(null);
@@ -119,25 +92,17 @@ export function AuthProvider({
 
     async function initializeAuth() {
       try {
-        /*
-         * نتحقق من المستخدم الحقيقي عبر Supabase Auth.
-         *
-         * لا نعتمد على getSession() وحده
-         * لاتخاذ قرار الحماية.
-         */
         const {
           data: {
             user: authenticatedUser,
           },
           error,
-        } =
-          await supabase.auth.getUser();
+        } = await supabase.auth.getUser();
 
         if (!mounted) {
           return;
         }
 
-        // لا يوجد مستخدم مسجل الدخول
         if (
           error ||
           !authenticatedUser
@@ -147,7 +112,6 @@ export function AuthProvider({
           return;
         }
 
-        // يوجد مستخدم مسجل الدخول
         setUser(authenticatedUser);
 
         await loadProfile(
@@ -180,72 +144,80 @@ export function AuthProvider({
       data: {
         subscription,
       },
-    } =
-      supabase.auth.onAuthStateChange(
-        (event, session) => {
+    } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        if (!mounted) {
+          return;
+        }
+
+        const currentUser =
+          session?.user ?? null;
+
+        if (
+          event === "SIGNED_OUT" ||
+          !currentUser
+        ) {
+          setUser(null);
+          setProfile(null);
+          setLoading(false);
+
+          return;
+        }
+
+        setUser(currentUser);
+
+        setTimeout(() => {
           if (!mounted) {
             return;
           }
 
-          const currentUser =
-            session?.user ?? null;
+          void (async () => {
+            try {
+              setLoading(true);
 
-          // =============================================
-          // تسجيل الخروج
-          // =============================================
+              const {
+                data: {
+                  user: verifiedUser,
+                },
+                error: verificationError,
+              } = await supabase.auth.getUser();
 
-          if (
-            event === "SIGNED_OUT" ||
-            !currentUser
-          ) {
-            setUser(null);
-            setProfile(null);
-            setLoading(false);
-
-            return;
-          }
-
-          // =============================================
-          // يوجد مستخدم
-          // =============================================
-
-          setUser(currentUser);
-
-          /*
-           * نؤجل تحميل Profile إلى دورة لاحقة
-           * حتى لا ننفذ استدعاء Supabase آخر
-           * مباشرة داخل onAuthStateChange.
-           */
-          setTimeout(() => {
-            if (!mounted) {
-              return;
-            }
-
-            void (async () => {
-              try {
-                setLoading(true);
-
-                await loadProfile(
-                  currentUser.id
-                );
-              } catch (error) {
-                console.error(
-                  "Profile loading after auth change error:",
-                  error
-                );
-
+              if (
+                verificationError ||
+                !verifiedUser ||
+                verifiedUser.id !== currentUser.id
+              ) {
                 if (mounted) {
+                  setUser(null);
                   setProfile(null);
                 }
-              } finally {
-                if (mounted) {
-                  setLoading(false);
-                }
+
+                return;
               }
-            })();
-          }, 0);
-        }
-      );
+
+              setUser(verifiedUser);
+
+              await loadProfile(
+                verifiedUser.id
+              );
+            } catch (error) {
+              console.error(
+                "Profile loading after auth change error:",
+                error
+              );
+
+              if (mounted) {
+                setProfile(null);
+              }
+            } finally {
+              if (mounted) {
+                setLoading(false);
+              }
+            }
+          })();
+        }, 0);
+      }
+    );
 
     // ===================================================
     // Cleanup
@@ -256,6 +228,43 @@ export function AuthProvider({
       subscription.unsubscribe();
     };
   }, []);
+
+  // =====================================================
+  // مزامنة Profile عند تحديثه من مصادر أخرى
+  // =====================================================
+
+  useEffect(() => {
+    const userId = user?.id;
+
+    if (!userId) {
+      return;
+    }
+
+    let mounted = true;
+
+    const channel = supabase
+      .channel(`profile-sync-${userId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "profiles",
+          filter: `user_id=eq.${userId}`,
+        },
+        async () => {
+          if (mounted) {
+            await loadProfile(userId);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      mounted = false;
+      void supabase.removeChannel(channel);
+    };
+  }, [user?.id]);
 
   // =====================================================
   // تسجيل الخروج
@@ -299,21 +308,4 @@ export function AuthProvider({
       {children}
     </AuthContext.Provider>
   );
-}
-
-// =======================================================
-// useAuth
-// =======================================================
-
-export function useAuth() {
-  const context =
-    useContext(AuthContext);
-
-  if (!context) {
-    throw new Error(
-      "useAuth must be inside AuthProvider"
-    );
-  }
-
-  return context;
 }

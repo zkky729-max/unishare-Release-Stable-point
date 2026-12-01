@@ -7,34 +7,58 @@
    ===================================================== */
 
 :root {
-  /* Brand */
+  /* Core brand palette */
+  --unishare-navy: #07152f;
+  --unishare-navy-surface: #0b1d3b;
+  --unishare-navy-deep: #0d1b35;
   --unishare-blue: #3b82f6;
+  --unishare-action: #1d4ed8;
   --unishare-indigo: #6366f1;
   --unishare-purple: #7c3aed;
-  --unishare-cyan: #06b6d4;
-  --unishare-navy: #0f172a;
+  --unishare-cyan: #00e5ff;
+  --unishare-teal: #06b6d4;
 
   /* Text */
-  --unishare-text: #1f2937;
+  --unishare-text: #0f172a;
   --unishare-text-secondary: #475569;
   --unishare-muted: #64748b;
-  --unishare-placeholder: #94a3b8;
+  --unishare-placeholder: #64748b;
 
   /* Surfaces */
   --unishare-background: #f8fafc;
   --unishare-surface: #ffffff;
+  --unishare-surface-elevated: #ffffff;
   --unishare-surface-soft: #f1f5f9;
 
-  /* Borders */
+  /* Borders and focus */
   --unishare-border: #e2e8f0;
   --unishare-border-strong: #cbd5e1;
+  --unishare-focus: #1d4ed8;
+
+  /* Functional states */
+  --unishare-success: #15803d;
+  --unishare-success-text: #166534;
+  --unishare-success-surface: #f0fdf4;
+  --unishare-success-border: #bbf7d0;
+  --unishare-warning: #92400e;
+  --unishare-warning-surface: #fff7ed;
+  --unishare-error: #b91c1c;
+  --unishare-error-surface: #fef2f2;
+  --unishare-error-border: #fecaca;
+  --unishare-info: #1d4ed8;
+  --unishare-info-surface: #eff6ff;
+  --unishare-info-border: #bfdbfe;
+  --unishare-teal-text: #0f766e;
+  --unishare-purple-text: #6d28d9;
+  --unishare-purple-surface: #f5f3ff;
+  --unishare-indigo-surface: #eef2ff;
 
   /* Brand gradients */
   --unishare-gradient: linear-gradient(
     135deg,
-    #3b82f6 0%,
-    #6366f1 55%,
-    #06b6d4 100%
+    var(--unishare-blue) 0%,
+    var(--unishare-indigo) 55%,
+    var(--unishare-teal) 100%
   );
 
   --unishare-gradient-soft: linear-gradient(
@@ -211,7 +235,7 @@ a {
 
 /* Accessible keyboard focus */
 :focus-visible {
-  outline: 3px solid rgba(59, 130, 246, 0.65);
+  outline: 3px solid var(--unishare-focus);
   outline-offset: 2px;
 }
 

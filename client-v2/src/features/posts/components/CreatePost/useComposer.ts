@@ -4,7 +4,7 @@ import {
   useState,
 } from "react";
 
-import { useFeed } from "../../context/FeedContext";
+import { useFeed } from "../../context/useFeed";
 
 import type { AudienceType } from "../../types/post";
 

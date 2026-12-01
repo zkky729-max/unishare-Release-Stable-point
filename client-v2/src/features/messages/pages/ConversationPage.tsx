@@ -610,7 +610,7 @@ export default function ConversationPage() {
 
           <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700">
             {conversation?.other_user_avatar_url ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={conversation.other_user_avatar_url}
                 alt={displayName}
                 className="h-full w-full object-cover"
@@ -675,7 +675,7 @@ export default function ConversationPage() {
                 <div className="w-full max-w-xs text-center">
                   <div className="mx-auto flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm dark:bg-[#202c33]">
                     {conversation?.other_user_avatar_url ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={conversation.other_user_avatar_url}
                         alt={displayName}
                         className="h-full w-full object-cover"

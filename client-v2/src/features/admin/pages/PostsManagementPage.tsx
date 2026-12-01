@@ -246,9 +246,9 @@ export default function PostsManagementPage() {
       dir="rtl"
       style={{
         minHeight: "100vh",
-        background: "#f8fafc",
+        background: "var(--unishare-background)",
         padding: "32px",
-        color: "#111827",
+        color: "var(--unishare-text)",
         fontFamily: "Cairo, sans-serif",
       }}
     >
@@ -272,7 +272,7 @@ export default function PostsManagementPage() {
               margin: 0,
               fontSize: "30px",
               fontWeight: 800,
-              color: "#0f172a",
+              color: "var(--unishare-text)",
             }}
           >
             إدارة المنشورات
@@ -282,7 +282,7 @@ export default function PostsManagementPage() {
             style={{
               margin: "8px 0 0",
               fontSize: "15px",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
             }}
           >
             إدارة ومراجعة جميع المنشورات داخل منصة UniShare
@@ -298,8 +298,8 @@ export default function PostsManagementPage() {
             borderRadius: "12px",
             padding: "12px 20px",
             background:
-              "linear-gradient(135deg, #3b82f6, #6366f1)",
-            color: "#ffffff",
+              "linear-gradient(135deg, var(--unishare-blue), var(--unishare-indigo))",
+            color: "var(--unishare-surface)",
             fontSize: "14px",
             fontWeight: 700,
             cursor: loading ? "not-allowed" : "pointer",
@@ -320,9 +320,9 @@ export default function PostsManagementPage() {
             marginBottom: "20px",
             padding: "14px 18px",
             borderRadius: "12px",
-            background: "#ecfdf5",
-            border: "1px solid #bbf7d0",
-            color: "#166534",
+            background: "var(--unishare-success-surface)",
+            border: "1px solid var(--unishare-success-border)",
+            color: "var(--unishare-success-text)",
             fontSize: "14px",
             fontWeight: 600,
           }}
@@ -341,9 +341,9 @@ export default function PostsManagementPage() {
             marginBottom: "20px",
             padding: "14px 18px",
             borderRadius: "12px",
-            background: "#fef2f2",
-            border: "1px solid #fecaca",
-            color: "#b91c1c",
+            background: "var(--unishare-error-surface)",
+            border: "1px solid var(--unishare-error-border)",
+            color: "var(--unishare-error)",
             fontSize: "14px",
             fontWeight: 600,
           }}
@@ -369,8 +369,8 @@ export default function PostsManagementPage() {
 
         <div
           style={{
-            background: "#ffffff",
-            border: "1px solid #e5e7eb",
+            background: "var(--unishare-surface)",
+            border: "1px solid var(--unishare-border)",
             borderRadius: "14px",
             padding: "20px",
           }}
@@ -378,7 +378,7 @@ export default function PostsManagementPage() {
           <div
             style={{
               fontSize: "13px",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
               marginBottom: "8px",
             }}
           >
@@ -389,7 +389,7 @@ export default function PostsManagementPage() {
             style={{
               fontSize: "28px",
               fontWeight: 800,
-              color: "#0f172a",
+              color: "var(--unishare-text)",
             }}
           >
             {posts.length}
@@ -400,8 +400,8 @@ export default function PostsManagementPage() {
 
         <div
           style={{
-            background: "#ffffff",
-            border: "1px solid #e5e7eb",
+            background: "var(--unishare-surface)",
+            border: "1px solid var(--unishare-border)",
             borderRadius: "14px",
             padding: "20px",
           }}
@@ -409,7 +409,7 @@ export default function PostsManagementPage() {
           <div
             style={{
               fontSize: "13px",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
               marginBottom: "8px",
             }}
           >
@@ -420,7 +420,7 @@ export default function PostsManagementPage() {
             style={{
               fontSize: "28px",
               fontWeight: 800,
-              color: "#3b82f6",
+              color: "var(--unishare-blue)",
             }}
           >
             {
@@ -435,8 +435,8 @@ export default function PostsManagementPage() {
 
         <div
           style={{
-            background: "#ffffff",
-            border: "1px solid #e5e7eb",
+            background: "var(--unishare-surface)",
+            border: "1px solid var(--unishare-border)",
             borderRadius: "14px",
             padding: "20px",
           }}
@@ -444,7 +444,7 @@ export default function PostsManagementPage() {
           <div
             style={{
               fontSize: "13px",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
               marginBottom: "8px",
             }}
           >
@@ -455,7 +455,7 @@ export default function PostsManagementPage() {
             style={{
               fontSize: "28px",
               fontWeight: 800,
-              color: "#16a34a",
+              color: "var(--unishare-success)",
             }}
           >
             {
@@ -474,8 +474,8 @@ export default function PostsManagementPage() {
 
       <div
         style={{
-          background: "#ffffff",
-          border: "1px solid #e5e7eb",
+          background: "var(--unishare-surface)",
+          border: "1px solid var(--unishare-border)",
           borderRadius: "16px",
           overflow: "hidden",
         }}
@@ -483,7 +483,7 @@ export default function PostsManagementPage() {
         <div
           style={{
             padding: "20px 24px",
-            borderBottom: "1px solid #e5e7eb",
+            borderBottom: "1px solid var(--unishare-border)",
           }}
         >
           <h2
@@ -491,7 +491,7 @@ export default function PostsManagementPage() {
               margin: 0,
               fontSize: "19px",
               fontWeight: 700,
-              color: "#0f172a",
+              color: "var(--unishare-text)",
             }}
           >
             جميع المنشورات
@@ -507,7 +507,7 @@ export default function PostsManagementPage() {
             style={{
               padding: "70px 20px",
               textAlign: "center",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
             }}
           >
             <div
@@ -537,7 +537,7 @@ export default function PostsManagementPage() {
             style={{
               padding: "70px 20px",
               textAlign: "center",
-              color: "#64748b",
+              color: "var(--unishare-muted)",
             }}
           >
             <div
@@ -552,7 +552,7 @@ export default function PostsManagementPage() {
             <h3
               style={{
                 margin: "0 0 8px",
-                color: "#334155",
+                color: "var(--unishare-text-secondary)",
                 fontSize: "18px",
               }}
             >
@@ -580,7 +580,7 @@ export default function PostsManagementPage() {
                 style={{
                   padding: "22px 24px",
                   borderBottom:
-                    "1px solid #f1f5f9",
+                    "1px solid var(--unishare-surface-soft)",
                 }}
               >
                 <div
@@ -618,8 +618,8 @@ export default function PostsManagementPage() {
                           height: "42px",
                           borderRadius: "50%",
                           background:
-                            "linear-gradient(135deg, #3b82f6, #6366f1)",
-                          color: "#ffffff",
+                            "linear-gradient(135deg, var(--unishare-blue), var(--unishare-indigo))",
+                          color: "var(--unishare-surface)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -634,7 +634,7 @@ export default function PostsManagementPage() {
                         <div
                           style={{
                             fontWeight: 700,
-                            color: "#0f172a",
+                            color: "var(--unishare-text)",
                             fontSize: "15px",
                           }}
                         >
@@ -643,7 +643,7 @@ export default function PostsManagementPage() {
 
                         <div
                           style={{
-                            color: "#94a3b8",
+                            color: "var(--unishare-placeholder)",
                             fontSize: "12px",
                             marginTop: "2px",
                           }}
@@ -657,11 +657,11 @@ export default function PostsManagementPage() {
 
                     <div
                       style={{
-                        background: "#f8fafc",
+                        background: "var(--unishare-background)",
                         borderRadius: "12px",
                         padding: "16px",
                         marginBottom: "12px",
-                        color: "#334155",
+                        color: "var(--unishare-text-secondary)",
                         fontSize: "14px",
                         lineHeight: 1.8,
                         whiteSpace: "pre-wrap",
@@ -685,8 +685,8 @@ export default function PostsManagementPage() {
                         style={{
                           padding: "5px 10px",
                           borderRadius: "999px",
-                          background: "#eff6ff",
-                          color: "#1d4ed8",
+                          background: "var(--unishare-info-surface)",
+                          color: "var(--unishare-info)",
                           fontSize: "12px",
                           fontWeight: 700,
                         }}
@@ -698,8 +698,8 @@ export default function PostsManagementPage() {
                         style={{
                           padding: "5px 10px",
                           borderRadius: "999px",
-                          background: "#f5f3ff",
-                          color: "#6d28d9",
+                          background: "var(--unishare-purple-surface)",
+                          color: "var(--unishare-purple-text)",
                           fontSize: "12px",
                           fontWeight: 700,
                         }}
@@ -712,8 +712,8 @@ export default function PostsManagementPage() {
                           style={{
                             padding: "5px 10px",
                             borderRadius: "999px",
-                            background: "#f0fdf4",
-                            color: "#15803d",
+                            background: "var(--unishare-success-surface)",
+                            color: "var(--unishare-success)",
                             fontSize: "12px",
                             fontWeight: 700,
                           }}
@@ -727,8 +727,8 @@ export default function PostsManagementPage() {
                           style={{
                             padding: "5px 10px",
                             borderRadius: "999px",
-                            background: "#fff7ed",
-                            color: "#c2410c",
+                            background: "var(--unishare-warning-surface)",
+                            color: "var(--unishare-warning)",
                             fontSize: "12px",
                             fontWeight: 700,
                           }}
@@ -742,8 +742,8 @@ export default function PostsManagementPage() {
                           style={{
                             padding: "5px 10px",
                             borderRadius: "999px",
-                            background: "#f8fafc",
-                            color: "#64748b",
+                            background: "var(--unishare-background)",
+                            color: "var(--unishare-muted)",
                             fontSize: "12px",
                             fontWeight: 600,
                           }}
@@ -757,8 +757,8 @@ export default function PostsManagementPage() {
                           style={{
                             padding: "5px 10px",
                             borderRadius: "999px",
-                            background: "#fef2f2",
-                            color: "#b91c1c",
+                            background: "var(--unishare-error-surface)",
+                            color: "var(--unishare-error)",
                             fontSize: "12px",
                             fontWeight: 700,
                           }}
@@ -773,8 +773,8 @@ export default function PostsManagementPage() {
                             style={{
                               padding: "5px 10px",
                               borderRadius: "999px",
-                              background: "#f0fdfa",
-                              color: "#0f766e",
+                              background: "var(--unishare-info-surface)",
+                              color: "var(--unishare-teal-text)",
                               fontSize: "12px",
                               fontWeight: 700,
                             }}
@@ -801,14 +801,14 @@ export default function PostsManagementPage() {
                       }
                       style={{
                         border:
-                          "1px solid #fecaca",
+                          "1px solid var(--unishare-error-border)",
                         borderRadius: "10px",
                         padding: "9px 15px",
                         background:
                           deletingId === post.id
-                            ? "#fef2f2"
-                            : "#ffffff",
-                        color: "#dc2626",
+                            ? "var(--unishare-error-surface)"
+                            : "var(--unishare-surface)",
+                        color: "var(--unishare-error)",
                         fontSize: "13px",
                         fontWeight: 700,
                         cursor:

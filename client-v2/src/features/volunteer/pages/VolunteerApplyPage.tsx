@@ -11,7 +11,7 @@ const teams = [
 ];
 
 const inputClass =
-  "w-full rounded-xl border border-white/15 bg-[#0b1d3b] px-4 py-3 !text-white caret-white outline-none transition placeholder:text-slate-400 focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/15";
+  "w-full rounded-xl border border-white/15 bg-[var(--unishare-navy-surface)] px-4 py-3 !text-white caret-white outline-none transition placeholder:text-slate-400 focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/15";
 
 const labelClass = "mb-2 block text-sm font-bold text-slate-200";
 
@@ -129,7 +129,7 @@ export default function VolunteerApplyPage() {
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#07152f] px-5 py-16 text-white sm:px-8"
+      className="min-h-screen bg-[var(--unishare-navy)] px-5 py-16 text-white sm:px-8"
     >
       <div className="mx-auto max-w-4xl">
         <Link
@@ -144,7 +144,7 @@ export default function VolunteerApplyPage() {
             كن جزءاً من مجتمع UniShare
           </span>
 
-          <h1 className="mt-7 text-4xl font-extrabold text-[#00E5FF] sm:text-5xl">
+          <h1 className="mt-7 text-4xl font-extrabold text-[var(--unishare-cyan)] sm:text-5xl">
             طلب الانضمام
           </h1>
 
@@ -156,10 +156,10 @@ export default function VolunteerApplyPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-10 rounded-3xl border border-white/10 bg-[#0b1d3b] p-6 shadow-2xl shadow-black/20 sm:p-10"
+          className="space-y-10 rounded-3xl border border-white/10 bg-[var(--unishare-navy-surface)] p-6 shadow-2xl shadow-black/20 sm:p-10"
         >
           <section>
-            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[#00E5FF]">
+            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[var(--unishare-cyan)]">
               المعلومات الشخصية
             </h2>
 
@@ -187,7 +187,7 @@ export default function VolunteerApplyPage() {
           </section>
 
           <section>
-            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[#00E5FF]">
+            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[var(--unishare-cyan)]">
               الدراسة ومجال الاهتمام
             </h2>
 
@@ -195,12 +195,12 @@ export default function VolunteerApplyPage() {
               <div>
                 <label className={labelClass}>المستوى الدراسي أو المهني</label>
                 <select name="education" defaultValue="" className={inputClass}>
-                  <option value="" disabled className="bg-[#0b1d3b]">اختر المستوى</option>
-                  <option className="bg-[#0b1d3b]">طالب جامعي</option>
-                  <option className="bg-[#0b1d3b]">خريج</option>
-                  <option className="bg-[#0b1d3b]">أستاذ جامعي</option>
-                  <option className="bg-[#0b1d3b]">مختص أو مهني</option>
-                  <option className="bg-[#0b1d3b]">مستوى آخر</option>
+                  <option value="" disabled className="bg-[var(--unishare-navy-surface)]">اختر المستوى</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">طالب جامعي</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">خريج</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">أستاذ جامعي</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">مختص أو مهني</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">مستوى آخر</option>
                 </select>
               </div>
 
@@ -212,18 +212,18 @@ export default function VolunteerApplyPage() {
           </section>
 
           <section>
-            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[#00E5FF]">
+            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[var(--unishare-cyan)]">
               طريقة المشاركة
             </h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className={`cursor-pointer rounded-xl border p-5 transition ${participation === "team" ? "border-cyan-300 bg-cyan-400/10" : "border-white/10 bg-[#07152f]"}`}>
+              <label className={`cursor-pointer rounded-xl border p-5 transition ${participation === "team" ? "border-cyan-300 bg-cyan-400/10" : "border-white/10 bg-[var(--unishare-navy)]"}`}>
                 <input type="radio" name="participation" value="team" checked={participation === "team"} onChange={() => { setParticipation("team"); setSelectedTeams([]); }} className="ml-2 accent-cyan-400" />
                 <span className="font-bold text-white">الانضمام إلى فريق</span>
                 <p className="mt-2 text-sm leading-7 text-slate-300">المشاركة المستمرة ضمن أحد فرق UniShare.</p>
               </label>
 
-              <label className={`cursor-pointer rounded-xl border p-5 transition ${participation === "project" ? "border-cyan-300 bg-cyan-400/10" : "border-white/10 bg-[#07152f]"}`}>
+              <label className={`cursor-pointer rounded-xl border p-5 transition ${participation === "project" ? "border-cyan-300 bg-cyan-400/10" : "border-white/10 bg-[var(--unishare-navy)]"}`}>
                 <input type="radio" name="participation" value="project" checked={participation === "project"} onChange={() => { setParticipation("project"); setSelectedTeams([]); }} className="ml-2 accent-cyan-400" />
                 <span className="font-bold text-white">المساهمة في مهام ومشاريع مستقلة</span>
                 <p className="mt-2 text-sm leading-7 text-slate-300">المشاركة في مهمة محددة وفق المهارات والاحتياجات المتاحة.</p>
@@ -237,7 +237,7 @@ export default function VolunteerApplyPage() {
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   {teams.map((team) => (
-                    <label key={team} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${selectedTeams.includes(team) ? "border-cyan-300 bg-cyan-400/10" : "border-white/10 bg-[#07152f]"}`}>
+                    <label key={team} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${selectedTeams.includes(team) ? "border-cyan-300 bg-cyan-400/10" : "border-white/10 bg-[var(--unishare-navy)]"}`}>
                       <input type="checkbox" checked={selectedTeams.includes(team)} onChange={() => toggleTeam(team)} className="h-4 w-4 accent-cyan-400" />
                       <span className="text-sm font-semibold text-slate-200">{team}</span>
                     </label>
@@ -253,7 +253,7 @@ export default function VolunteerApplyPage() {
           </section>
 
           <section>
-            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[#00E5FF]">
+            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[var(--unishare-cyan)]">
               المهارات والخبرات
             </h2>
 
@@ -276,7 +276,7 @@ export default function VolunteerApplyPage() {
           </section>
 
           <section>
-            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[#00E5FF]">
+            <h2 className="mb-7 border-b border-white/10 pb-4 text-2xl font-extrabold text-[var(--unishare-cyan)]">
               دوافع المشاركة والالتزام
             </h2>
 
@@ -289,12 +289,12 @@ export default function VolunteerApplyPage() {
               <div>
                 <label className={labelClass}>الوقت الذي يمكنك تخصيصه للمساهمة</label>
                 <select name="availability" defaultValue="" className={inputClass}>
-                  <option value="" disabled className="bg-[#0b1d3b]">اختر الوقت المناسب</option>
-                  <option className="bg-[#0b1d3b]">أقل من 3 ساعات أسبوعياً</option>
-                  <option className="bg-[#0b1d3b]">3 إلى 5 ساعات أسبوعياً</option>
-                  <option className="bg-[#0b1d3b]">5 إلى 10 ساعات أسبوعياً</option>
-                  <option className="bg-[#0b1d3b]">أكثر من 10 ساعات أسبوعياً</option>
-                  <option className="bg-[#0b1d3b]">حسب المهام المتاحة</option>
+                  <option value="" disabled className="bg-[var(--unishare-navy-surface)]">اختر الوقت المناسب</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">أقل من 3 ساعات أسبوعياً</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">3 إلى 5 ساعات أسبوعياً</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">5 إلى 10 ساعات أسبوعياً</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">أكثر من 10 ساعات أسبوعياً</option>
+                  <option className="bg-[var(--unishare-navy-surface)]">حسب المهام المتاحة</option>
                 </select>
               </div>
             </div>
@@ -324,7 +324,7 @@ export default function VolunteerApplyPage() {
             </div>
           )}
 
-          <button type="submit" disabled={isSubmitting} className="w-full rounded-xl bg-[#00E5FF] px-8 py-4 text-lg font-extrabold text-[#07152f] transition hover:-translate-y-1 hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="submit" disabled={isSubmitting} className="w-full rounded-xl bg-[var(--unishare-cyan)] px-8 py-4 text-lg font-extrabold text-[var(--unishare-navy)] transition hover:-translate-y-1 hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60">
             {isSubmitting ? "جارٍ إرسال الطلب..." : "إرسال طلب الانضمام"}
           </button>
 

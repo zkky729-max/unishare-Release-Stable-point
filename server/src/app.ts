@@ -11,16 +11,32 @@ import registrationRoutes from "./routes/registration.routes.js";
 
 const app = express();
 
-const allowedOrigins = [
-  "https://joinunishare.com",
-  "https://www.joinunishare.com",
-  "https://unishare-v1-release-client-v2.vercel.app",
-  "http://localhost:5173",
-];
+app.set("trust proxy", 1);
+
+const allowedOrigins = new Set(
+  (process.env.CORS_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+);
+
+if (process.env.NODE_ENV === "development") {
+  allowedOrigins.add("http://localhost:5173");
+}
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error("Origin is not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: false,
   })
 );
 

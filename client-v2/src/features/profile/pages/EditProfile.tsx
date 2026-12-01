@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Camera,
@@ -50,17 +50,7 @@ export default function EditProfile() {
   const [loadingFaculties, setLoadingFaculties] = useState(false);
   const [loadingSpecialties, setLoadingSpecialties] = useState(false);
 
-  useEffect(() => {
-    loadProfile();
-
-    return () => {
-      if (previewUrlRef.current) {
-        URL.revokeObjectURL(previewUrlRef.current);
-      }
-    };
-  }, []);
-
-  async function loadUniversities() {
+  const loadUniversities = useCallback(async () => {
     setLoadingUniversities(true);
 
     try {
@@ -75,7 +65,7 @@ export default function EditProfile() {
     } finally {
       setLoadingUniversities(false);
     }
-  }
+  }, []);
 
   async function loadFaculties(university: string) {
     setFacultyId("");
@@ -132,7 +122,7 @@ export default function EditProfile() {
     }
   }
 
-  async function loadProfile() {
+  const loadProfile = useCallback(async () => {
     try {
       const {
         data: { user },
@@ -215,7 +205,17 @@ export default function EditProfile() {
     } finally {
       setLoadingProfile(false);
     }
-  }
+  }, [loadUniversities, navigate]);
+
+  useEffect(() => {
+    void loadProfile();
+
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+      }
+    };
+  }, [loadProfile]);
 
   function handleAvatarChange(
     e: React.ChangeEvent<HTMLInputElement>

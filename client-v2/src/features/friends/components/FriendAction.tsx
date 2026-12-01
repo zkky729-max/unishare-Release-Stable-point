@@ -1,4 +1,6 @@
+
 import {
+  useCallback,
   useEffect,
   useState,
 } from "react";
@@ -46,7 +48,6 @@ import {
 
 interface FriendActionProps {
   user: UserSearchResult;
-
   onChanged?: () => void;
 }
 
@@ -60,17 +61,6 @@ type RelationshipStatus =
 // =====================================================
 // FRIEND ACTION
 // =====================================================
-//
-// مسؤول عن حالة الصداقة مع مستخدم معين.
-//
-// الحالات:
-// - none
-// - outgoing
-// - incoming
-// - accepted
-//
-// لا يتم تعديل UserCard.
-// =====================================================
 
 export default function FriendAction({
   user,
@@ -83,64 +73,44 @@ export default function FriendAction({
   const [
     relationship,
     setRelationship,
-  ] =
-    useState<RelationshipStatus>(
-      "loading"
-    );
+  ] = useState<RelationshipStatus>("loading");
 
   const [
     friendshipId,
     setFriendshipId,
-  ] =
-    useState<string | null>(
-      null
-    );
+  ] = useState<string | null>(null);
 
   const [
     processing,
     setProcessing,
-  ] =
-    useState(false);
+  ] = useState(false);
 
   const [
     error,
     setError,
-  ] =
-    useState<string | null>(
-      null
-    );
+  ] = useState<string | null>(null);
 
   // ===================================================
   // LOAD RELATIONSHIP
   // ===================================================
 
-  const loadRelationship =
+  const loadRelationship = useCallback(
     async () => {
       try {
-        setRelationship(
-          "loading"
-        );
-
+        setRelationship("loading");
         setError(null);
 
-        // -----------------------------------------------
         // تحميل الأصدقاء
-        // -----------------------------------------------
 
-        const friends =
-          await getFriends();
+        const friends = await getFriends();
 
-        const existingFriend =
-          friends.find(
-            (friend) =>
-              friend.userId ===
-              user.userId
-          );
+        const existingFriend = friends.find(
+          (friend) =>
+            friend.userId === user.userId
+        );
 
         if (existingFriend) {
-          setRelationship(
-            "accepted"
-          );
+          setRelationship("accepted");
 
           setFriendshipId(
             existingFriend.friendshipId
@@ -149,28 +119,20 @@ export default function FriendAction({
           return;
         }
 
-        // -----------------------------------------------
         // تحميل طلبات الصداقة
-        // -----------------------------------------------
 
-        const requests =
-          await getFriendRequests();
+        const requests = await getFriendRequests();
 
-        // -----------------------------------------------
         // طلب صادر
-        // -----------------------------------------------
 
         const outgoingRequest =
           requests.outgoing.find(
             (request) =>
-              request.addresseeId ===
-              user.userId
+              request.addresseeId === user.userId
           );
 
         if (outgoingRequest) {
-          setRelationship(
-            "outgoing"
-          );
+          setRelationship("outgoing");
 
           setFriendshipId(
             outgoingRequest.id
@@ -179,21 +141,16 @@ export default function FriendAction({
           return;
         }
 
-        // -----------------------------------------------
         // طلب وارد
-        // -----------------------------------------------
 
         const incomingRequest =
           requests.incoming.find(
             (request) =>
-              request.requesterId ===
-              user.userId
+              request.requesterId === user.userId
           );
 
         if (incomingRequest) {
-          setRelationship(
-            "incoming"
-          );
+          setRelationship("incoming");
 
           setFriendshipId(
             incomingRequest.id
@@ -202,17 +159,10 @@ export default function FriendAction({
           return;
         }
 
-        // -----------------------------------------------
         // لا توجد علاقة
-        // -----------------------------------------------
 
-        setRelationship(
-          "none"
-        );
-
-        setFriendshipId(
-          null
-        );
+        setRelationship("none");
+        setFriendshipId(null);
       } catch (err: any) {
         console.error(
           "Load friend relationship error:",
@@ -224,11 +174,11 @@ export default function FriendAction({
             "فشل تحميل حالة الصداقة"
         );
 
-        setRelationship(
-          "none"
-        );
+        setRelationship("none");
       }
-    };
+    },
+    [user.userId]
+  );
 
   // ===================================================
   // INITIAL LOAD
@@ -236,186 +186,145 @@ export default function FriendAction({
 
   useEffect(() => {
     void loadRelationship();
-  }, [user.userId]);
+  }, [loadRelationship]);
 
   // ===================================================
   // SEND FRIEND REQUEST
   // ===================================================
 
-  const handleSend =
-    async () => {
-      try {
-        setProcessing(true);
+  const handleSend = async () => {
+    try {
+      setProcessing(true);
+      setError(null);
 
-        setError(null);
+      await sendFriendRequest(user.userId);
 
-        await sendFriendRequest(
-          user.userId
-        );
+      setRelationship("outgoing");
 
-        // -----------------------------------------------
-        // تحديث الحالة مباشرة
-        // -----------------------------------------------
+      await loadRelationship();
 
-        setRelationship(
-          "outgoing"
-        );
+      onChanged?.();
+    } catch (err: any) {
+      console.error(
+        "Send friend request error:",
+        err
+      );
 
-        // -----------------------------------------------
-        // إعادة تحميل للحصول على friendshipId
-        // -----------------------------------------------
-
-        await loadRelationship();
-
-        onChanged?.();
-      } catch (err: any) {
-        console.error(
-          "Send friend request error:",
-          err
-        );
-
-        setError(
-          err?.message ||
-            "فشل إرسال طلب الصداقة"
-        );
-      } finally {
-        setProcessing(false);
-      }
-    };
+      setError(
+        err?.message ||
+          "فشل إرسال طلب الصداقة"
+      );
+    } finally {
+      setProcessing(false);
+    }
+  };
 
   // ===================================================
   // ACCEPT FRIEND REQUEST
   // ===================================================
 
-  const handleAccept =
-    async () => {
-      if (!friendshipId) {
-        return;
-      }
+  const handleAccept = async () => {
+    if (!friendshipId) {
+      return;
+    }
 
-      try {
-        setProcessing(true);
+    try {
+      setProcessing(true);
+      setError(null);
 
-        setError(null);
+      await acceptFriendRequest(friendshipId);
 
-        await acceptFriendRequest(
-          friendshipId
-        );
+      setRelationship("accepted");
 
-        setRelationship(
-          "accepted"
-        );
+      onChanged?.();
+    } catch (err: any) {
+      console.error(
+        "Accept friend request error:",
+        err
+      );
 
-        onChanged?.();
-      } catch (err: any) {
-        console.error(
-          "Accept friend request error:",
-          err
-        );
-
-        setError(
-          err?.message ||
-            "فشل قبول طلب الصداقة"
-        );
-      } finally {
-        setProcessing(false);
-      }
-    };
+      setError(
+        err?.message ||
+          "فشل قبول طلب الصداقة"
+      );
+    } finally {
+      setProcessing(false);
+    }
+  };
 
   // ===================================================
   // REJECT FRIEND REQUEST
   // ===================================================
 
-  const handleReject =
-    async () => {
-      if (!friendshipId) {
-        return;
-      }
+  const handleReject = async () => {
+    if (!friendshipId) {
+      return;
+    }
 
-      try {
-        setProcessing(true);
+    try {
+      setProcessing(true);
+      setError(null);
 
-        setError(null);
+      await rejectFriendRequest(friendshipId);
 
-        await rejectFriendRequest(
-          friendshipId
-        );
+      setRelationship("none");
+      setFriendshipId(null);
 
-        setRelationship(
-          "none"
-        );
+      onChanged?.();
+    } catch (err: any) {
+      console.error(
+        "Reject friend request error:",
+        err
+      );
 
-        setFriendshipId(
-          null
-        );
-
-        onChanged?.();
-      } catch (err: any) {
-        console.error(
-          "Reject friend request error:",
-          err
-        );
-
-        setError(
-          err?.message ||
-            "فشل رفض طلب الصداقة"
-        );
-      } finally {
-        setProcessing(false);
-      }
-    };
+      setError(
+        err?.message ||
+          "فشل رفض طلب الصداقة"
+      );
+    } finally {
+      setProcessing(false);
+    }
+  };
 
   // ===================================================
   // CANCEL FRIEND REQUEST
   // ===================================================
 
-  const handleCancel =
-    async () => {
-      if (!friendshipId) {
-        return;
-      }
+  const handleCancel = async () => {
+    if (!friendshipId) {
+      return;
+    }
 
-      try {
-        setProcessing(true);
+    try {
+      setProcessing(true);
+      setError(null);
 
-        setError(null);
+      await cancelFriendRequest(friendshipId);
 
-        await cancelFriendRequest(
-          friendshipId
-        );
+      setRelationship("none");
+      setFriendshipId(null);
 
-        setRelationship(
-          "none"
-        );
+      onChanged?.();
+    } catch (err: any) {
+      console.error(
+        "Cancel friend request error:",
+        err
+      );
 
-        setFriendshipId(
-          null
-        );
-
-        onChanged?.();
-      } catch (err: any) {
-        console.error(
-          "Cancel friend request error:",
-          err
-        );
-
-        setError(
-          err?.message ||
-            "فشل إلغاء طلب الصداقة"
-        );
-      } finally {
-        setProcessing(false);
-      }
-    };
+      setError(
+        err?.message ||
+          "فشل إلغاء طلب الصداقة"
+      );
+    } finally {
+      setProcessing(false);
+    }
+  };
 
   // ===================================================
   // LOADING
   // ===================================================
 
-  if (
-    relationship ===
-    "loading"
-  ) {
+  if (relationship === "loading") {
     return (
       <div
         className="
@@ -496,10 +405,7 @@ export default function FriendAction({
   // ACCEPTED
   // ===================================================
 
-  if (
-    relationship ===
-    "accepted"
-  ) {
+  if (relationship === "accepted") {
     return (
       <button
         type="button"
@@ -527,9 +433,7 @@ export default function FriendAction({
           "
         />
 
-        <span>
-          أصدقاء
-        </span>
+        <span>أصدقاء</span>
       </button>
     );
   }
@@ -538,10 +442,7 @@ export default function FriendAction({
   // OUTGOING
   // ===================================================
 
-  if (
-    relationship ===
-    "outgoing"
-  ) {
+  if (relationship === "outgoing") {
     return (
       <button
         type="button"
@@ -586,9 +487,7 @@ export default function FriendAction({
         )}
 
         <span>
-          {processing
-            ? "جارٍ..."
-            : "تم الإرسال"}
+          {processing ? "جارٍ..." : "تم الإرسال"}
         </span>
       </button>
     );
@@ -598,10 +497,7 @@ export default function FriendAction({
   // INCOMING
   // ===================================================
 
-  if (
-    relationship ===
-    "incoming"
-  ) {
+  if (relationship === "incoming") {
     return (
       <div
         className="
@@ -650,9 +546,7 @@ export default function FriendAction({
             />
           )}
 
-          <span>
-            قبول
-          </span>
+          <span>قبول</span>
         </button>
 
         <button
@@ -687,9 +581,7 @@ export default function FriendAction({
             "
           />
 
-          <span>
-            رفض
-          </span>
+          <span>رفض</span>
         </button>
       </div>
     );
@@ -741,9 +633,7 @@ export default function FriendAction({
       )}
 
       <span>
-        {processing
-          ? "جارٍ..."
-          : "إضافة صديق"}
+        {processing ? "جارٍ..." : "إضافة صديق"}
       </span>
     </button>
   );

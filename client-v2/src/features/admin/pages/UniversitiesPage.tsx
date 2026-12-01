@@ -939,7 +939,7 @@ export default function UniversitiesPage() {
 
                   <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800">
                     {university.logo_url ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={university.logo_url}
                         alt={university.name}
                         className="h-full w-full object-contain"

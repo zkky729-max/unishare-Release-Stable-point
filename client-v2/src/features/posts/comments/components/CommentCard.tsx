@@ -9,7 +9,7 @@ export default function CommentCard({
 }: Props) {
   return (
     <div className="flex gap-3 rounded-xl border bg-gray-50 p-3">
-      <img
+      <img loading="lazy" decoding="async"
         src={comment.author.avatar || "/avatars/default.png"}
         alt={comment.author.name}
         className="h-10 w-10 rounded-full object-cover"

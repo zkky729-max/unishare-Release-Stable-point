@@ -5,13 +5,13 @@ export interface RoleHistoryItem {
 
   id: string;
 
-  user_id: string;
+  user_id: string | null;
 
   old_role: string | null;
 
   new_role: string;
 
-  changed_by: string;
+  changed_by: string | null;
 
   created_at: string;
 
@@ -84,7 +84,7 @@ export async function getRoleHistory(): Promise<RoleHistoryItem[]> {
 
 
   return (data ?? []).map(
-    (item: any) => ({
+    (item) => ({
 
       id: item.id,
 

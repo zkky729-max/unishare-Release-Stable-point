@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -26,7 +27,7 @@ import {
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabaseClient";
-import { useAuth } from "@/features/auth/context/AuthContext";
+import { useAuth } from "@/features/auth/context/useAuth";
 
 import { FeedProvider } from "../../posts/context/FeedContext";
 
@@ -82,6 +83,8 @@ function SemesterSpacePageContent() {
   const { semesterId } = useParams<{ semesterId: string }>();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
+
+  const userId = user?.id;
 
   const [semester, setSemester] = useState<SemesterInfo | null>(null);
   const [semesterPostsCount, setSemesterPostsCount] = useState(0);
@@ -244,7 +247,7 @@ function SemesterSpacePageContent() {
     let cancelled = false;
 
     async function loadSemesterGroupChats() {
-      if (!user) {
+      if (!userId) {
         setGroupChats([]);
         setGroupChatsError(null);
         setGroupChatsLoading(false);
@@ -273,12 +276,12 @@ function SemesterSpacePageContent() {
       }
     }
 
-    loadSemesterGroupChats();
+    void loadSemesterGroupChats();
 
     return () => {
       cancelled = true;
     };
-  }, [semesterId, user?.id, authLoading]);
+  }, [semesterId, userId, authLoading]);
 
   // ====================================================
   // Group Actions
@@ -457,9 +460,6 @@ function SemesterSpacePageContent() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1500px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-
-        {/* Back */}
-
         <button
           onClick={() => navigate(-1)}
           className="mb-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-bold text-slate-400 transition-all hover:border-cyan-400/30 hover:bg-cyan-400/5 hover:text-cyan-200"
@@ -467,8 +467,6 @@ function SemesterSpacePageContent() {
           <ArrowLeft size={17} />
           العودة
         </button>
-
-        {/* Hero */}
 
         <section className="hero-panel relative overflow-hidden rounded-[2rem] border border-cyan-300/15 p-6 shadow-[0_25px_100px_-45px_rgba(34,211,238,0.25)] sm:p-9 lg:p-11">
           <div className="hero-grid absolute inset-0 opacity-40" />
@@ -621,12 +619,7 @@ function SemesterSpacePageContent() {
           </div>
         </section>
 
-        {/* Academic Structure + Groups */}
-
         <div className="mt-9 grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.65fr)_minmax(320px,0.85fr)]">
-
-          {/* Modules */}
-
           <section className="min-w-0">
             <div className="section-heading mb-5">
               <div className="section-icon cyan-icon">
@@ -775,8 +768,6 @@ function SemesterSpacePageContent() {
             )}
           </section>
 
-          {/* Group Chats */}
-
           <section className="min-w-0">
             <div className="section-heading mb-5">
               <div className="section-icon violet-icon">
@@ -868,6 +859,8 @@ function SemesterSpacePageContent() {
                     <div className="flex items-start gap-3">
                       {group.avatar_url ? (
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={group.avatar_url}
                           alt=""
                           className="h-12 w-12 shrink-0 rounded-2xl border border-white/10 object-cover"
@@ -909,8 +902,6 @@ function SemesterSpacePageContent() {
             )}
           </section>
         </div>
-
-        {/* Create / Join Dialog */}
 
         {groupDialog && (
           <div
@@ -1063,8 +1054,6 @@ function SemesterSpacePageContent() {
           </div>
         )}
 
-        {/* Semester Posts */}
-
         <SemesterPostsSection
           semesterId={semester.id}
           onError={setError}
@@ -1093,15 +1082,11 @@ const futureStyles = `
     font-family: inherit;
   }
 
-  /* Semester title: force white color */
-
   .future-space .semester-title {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     font-weight: 900;
   }
-
-  /* Improve academic text contrast */
 
   .future-space .subject-title {
     color: #f8fafc !important;
@@ -1336,8 +1321,6 @@ const futureStyles = `
     box-shadow: 0 0 22px -10px rgba(34,211,238,.6);
     transform: translateY(-1px);
   }
-
-  /* Advertisement Space */
 
   .advertisement-card {
     position: relative;

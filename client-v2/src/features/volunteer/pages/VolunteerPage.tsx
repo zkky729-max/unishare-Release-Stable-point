@@ -165,7 +165,7 @@ const faqs = [
 ];
 
 const cardClass =
-  "group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b1d3b] transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.015] hover:border-cyan-300/50 hover:shadow-[0_20px_55px_rgba(0,229,255,0.13)]";
+  "group relative overflow-hidden rounded-2xl border border-white/10 bg-[var(--unishare-navy-surface)] transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.015] hover:border-cyan-300/50 hover:shadow-[0_20px_55px_rgba(0,229,255,0.13)]";
 
 const iconBoxClass =
   "flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-400/10 transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:border-cyan-300/60 group-hover:bg-cyan-400/20";
@@ -186,7 +186,7 @@ function SectionHeading({
         {eyebrow}
       </span>
 
-      <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#00E5FF] sm:text-4xl lg:text-5xl">
+      <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[var(--unishare-cyan)] sm:text-4xl lg:text-5xl">
         {title}
       </h2>
 
@@ -206,7 +206,7 @@ export default function VolunteerPage() {
   return (
     <main
       dir="rtl"
-      className="min-h-screen overflow-hidden bg-[#07152f] text-white"
+      className="min-h-screen overflow-hidden bg-[var(--unishare-navy)] text-white"
     >
       {/* HERO */}
       <section className="relative isolate overflow-hidden px-5 pb-28 pt-24 text-center sm:px-8 lg:pb-36 lg:pt-32">
@@ -216,15 +216,15 @@ export default function VolunteerPage() {
         <div className="pointer-events-none absolute -left-28 bottom-0 -z-10 h-72 w-72 rounded-full bg-blue-500/10 blur-[100px]" />
 
         <div className="relative mx-auto max-w-5xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-5 py-2.5 text-sm font-bold text-[#00E5FF] shadow-[0_0_30px_rgba(0,229,255,0.08)]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-5 py-2.5 text-sm font-bold text-[var(--unishare-cyan)] shadow-[0_0_30px_rgba(0,229,255,0.08)]">
             <HeartHandshake size={17} />
             مجتمع UniShare للتعاون والتطوع
           </span>
 
-          <h1 className="mt-9 text-4xl font-black leading-[1.35] tracking-tight text-[#00E5FF] sm:text-5xl lg:text-7xl">
+          <h1 className="mt-9 text-4xl font-black leading-[1.35] tracking-tight text-[var(--unishare-cyan)] sm:text-5xl lg:text-7xl">
             معاً نصنع الفرق
             <br />
-            <span className="bg-gradient-to-l from-cyan-200 via-[#00E5FF] to-blue-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-l from-cyan-200 via-[var(--unishare-cyan)] to-blue-400 bg-clip-text text-transparent">
               ونبني معرفة بلا حدود
             </span>
           </h1>
@@ -239,7 +239,7 @@ export default function VolunteerPage() {
           <div className="mt-11 flex flex-wrap justify-center gap-4">
             <Link
               to="/volunteer/apply"
-              className="group inline-flex items-center gap-3 rounded-xl bg-[#00E5FF] px-8 py-4 font-extrabold text-[#07152f] shadow-[0_8px_30px_rgba(0,229,255,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-200 hover:shadow-[0_12px_40px_rgba(0,229,255,0.35)]"
+              className="group inline-flex items-center gap-3 rounded-xl bg-[var(--unishare-cyan)] px-8 py-4 font-extrabold text-[var(--unishare-navy)] shadow-[0_8px_30px_rgba(0,229,255,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-200 hover:shadow-[0_12px_40px_rgba(0,229,255,0.35)]"
             >
               <Users size={19} />
               انضم إلى مجتمعنا
@@ -278,7 +278,7 @@ export default function VolunteerPage() {
       </section>
 
       {/* MISSION */}
-      <section className="relative border-y border-white/10 bg-[#0b1d3b] px-5 py-20 sm:px-8">
+      <section className="relative border-y border-white/10 bg-[var(--unishare-navy-surface)] px-5 py-20 sm:px-8">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,229,255,0.045),transparent_65%)]" />
 
         <div className="relative mx-auto max-w-5xl text-center">
@@ -286,7 +286,7 @@ export default function VolunteerPage() {
             <Target size={32} />
           </div>
 
-          <h2 className="text-3xl font-extrabold text-[#00E5FF] sm:text-4xl">
+          <h2 className="text-3xl font-extrabold text-[var(--unishare-cyan)] sm:text-4xl">
             لماذا نبني هذا المجتمع؟
           </h2>
 
@@ -336,7 +336,7 @@ export default function VolunteerPage() {
                         <TeamIcon
                           size={29}
                           strokeWidth={1.8}
-                          className="text-[#00E5FF]"
+                          className="text-[var(--unishare-cyan)]"
                           aria-hidden="true"
                         />
                       </div>
@@ -346,7 +346,7 @@ export default function VolunteerPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-7 text-xl font-extrabold text-[#00E5FF] transition-colors duration-300 group-hover:text-cyan-200">
+                    <h3 className="mt-7 text-xl font-extrabold text-[var(--unishare-cyan)] transition-colors duration-300 group-hover:text-cyan-200">
                       {team.name}
                     </h3>
 
@@ -415,7 +415,7 @@ export default function VolunteerPage() {
 
                         <Link
                           to="/volunteer/apply"
-                          className="group/link mt-7 inline-flex items-center gap-2 font-bold text-[#00E5FF] hover:text-cyan-200"
+                          className="group/link mt-7 inline-flex items-center gap-2 font-bold text-[var(--unishare-cyan)] hover:text-cyan-200"
                         >
                           أريد الانضمام إلى هذا الفريق
                           <ArrowLeft
@@ -438,11 +438,11 @@ export default function VolunteerPage() {
                   <Star
                     size={29}
                     strokeWidth={1.8}
-                    className="text-[#00E5FF]"
+                    className="text-[var(--unishare-cyan)]"
                   />
                 </div>
 
-                <h3 className="mt-7 text-xl font-extrabold text-[#00E5FF]">
+                <h3 className="mt-7 text-xl font-extrabold text-[var(--unishare-cyan)]">
                   الأعضاء والمتعاونون
                 </h3>
 
@@ -468,7 +468,7 @@ export default function VolunteerPage() {
       </section>
 
       {/* BENEFITS */}
-      <section className="relative overflow-hidden bg-[#0b1d3b] px-5 py-24 sm:px-8">
+      <section className="relative overflow-hidden bg-[var(--unishare-navy-surface)] px-5 py-24 sm:px-8">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,229,255,0.055),transparent_65%)]" />
 
         <div className="relative mx-auto max-w-7xl">
@@ -489,12 +489,12 @@ export default function VolunteerPage() {
                       <BenefitIcon
                         size={28}
                         strokeWidth={1.8}
-                        className="text-[#00E5FF]"
+                        className="text-[var(--unishare-cyan)]"
                         aria-hidden="true"
                       />
                     </div>
 
-                    <h3 className="mt-6 text-xl font-bold text-[#00E5FF] transition-colors duration-300 group-hover:text-cyan-200">
+                    <h3 className="mt-6 text-xl font-bold text-[var(--unishare-cyan)] transition-colors duration-300 group-hover:text-cyan-200">
                       {benefit.title}
                     </h3>
 
@@ -523,7 +523,7 @@ export default function VolunteerPage() {
               لا يشترط أن تكون خبيراً
             </span>
 
-            <h2 className="mt-6 text-3xl font-extrabold leading-tight text-[#00E5FF] sm:text-4xl">
+            <h2 className="mt-6 text-3xl font-extrabold leading-tight text-[var(--unishare-cyan)] sm:text-4xl">
               ابدأ من حيث أنت
             </h2>
 
@@ -551,7 +551,7 @@ export default function VolunteerPage() {
             ].map((item, index) => (
               <div
                 key={item}
-                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-[#0b1d3b] p-5 transition-all duration-300 hover:translate-x-1 hover:border-cyan-300/40 hover:bg-[#102b50]"
+                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-[var(--unishare-navy-surface)] p-5 transition-all duration-300 hover:translate-x-1 hover:border-cyan-300/40 hover:bg-[#102b50]"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-400/10 font-extrabold text-cyan-300 transition-all duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-cyan-400/20">
                   {index + 1}
@@ -568,7 +568,7 @@ export default function VolunteerPage() {
       </section>
 
       {/* JOINING PROCESS */}
-      <section className="border-y border-white/10 bg-[#0b1d3b] px-5 py-24 sm:px-8">
+      <section className="border-y border-white/10 bg-[var(--unishare-navy-surface)] px-5 py-24 sm:px-8">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="خطوات واضحة"
@@ -589,7 +589,7 @@ export default function VolunteerPage() {
               return (
                 <article
                   key={number as string}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#07152f] p-7 transition-all duration-500 hover:-translate-y-2 hover:border-cyan-300/40 hover:shadow-[0_18px_45px_rgba(0,229,255,0.10)]"
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[var(--unishare-navy)] p-7 transition-all duration-500 hover:-translate-y-2 hover:border-cyan-300/40 hover:shadow-[0_18px_45px_rgba(0,229,255,0.10)]"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-3xl font-black text-cyan-300/70 transition-colors duration-300 group-hover:text-cyan-200">
@@ -597,7 +597,7 @@ export default function VolunteerPage() {
                     </span>
 
                     <div className={iconBoxClass}>
-                      <StepIcon size={24} className="text-[#00E5FF]" />
+                      <StepIcon size={24} className="text-[var(--unishare-cyan)]" />
                     </div>
                   </div>
 
@@ -640,7 +640,7 @@ export default function VolunteerPage() {
                   className={`overflow-hidden rounded-xl border transition-all duration-300 ${
                     isOpen
                       ? "border-cyan-300/40 bg-[#102b50] shadow-[0_10px_30px_rgba(0,229,255,0.07)]"
-                      : "border-white/10 bg-[#0b1d3b] hover:border-cyan-300/30"
+                      : "border-white/10 bg-[var(--unishare-navy-surface)] hover:border-cyan-300/30"
                   }`}
                 >
                   <button
@@ -649,14 +649,14 @@ export default function VolunteerPage() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 p-5 text-right"
                   >
-                    <span className="font-bold leading-8 text-[#00E5FF]">
+                    <span className="font-bold leading-8 text-[var(--unishare-cyan)]">
                       {faq.question}
                     </span>
 
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
                         isOpen
-                          ? "rotate-180 bg-cyan-400 text-[#07152f]"
+                          ? "rotate-180 bg-cyan-400 text-[var(--unishare-navy)]"
                           : "bg-cyan-400/10 text-cyan-300"
                       }`}
                     >
@@ -691,7 +691,7 @@ export default function VolunteerPage() {
               <HeartHandshake size={32} />
             </div>
 
-            <h2 className="mt-7 text-3xl font-extrabold text-[#00E5FF] sm:text-5xl">
+            <h2 className="mt-7 text-3xl font-extrabold text-[var(--unishare-cyan)] sm:text-5xl">
               مكانك بيننا
             </h2>
 
@@ -702,7 +702,7 @@ export default function VolunteerPage() {
 
             <Link
               to="/volunteer/apply"
-              className="group/button mt-9 inline-flex items-center gap-3 rounded-xl bg-[#00E5FF] px-9 py-4 font-extrabold text-[#07152f] shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-200 hover:shadow-cyan-500/30"
+              className="group/button mt-9 inline-flex items-center gap-3 rounded-xl bg-[var(--unishare-cyan)] px-9 py-4 font-extrabold text-[var(--unishare-navy)] shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-200 hover:shadow-cyan-500/30"
             >
               قدّم طلب الانضمام الآن
               <ArrowLeft

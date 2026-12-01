@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import { supabase } from "../../../lib/supabaseClient";
-import { useAuth } from "../../auth/context/AuthContext";
+import { useAuth } from "../../auth/context/useAuth";
 
 interface University {
   id: string;

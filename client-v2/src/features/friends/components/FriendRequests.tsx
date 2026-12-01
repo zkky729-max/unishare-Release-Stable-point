@@ -165,7 +165,7 @@ export default function FriendRequests() {
         "
       >
         {request.avatarUrl ? (
-          <img
+          <img loading="lazy" decoding="async"
             src={request.avatarUrl}
             alt={displayName}
             className="h-full w-full object-cover"

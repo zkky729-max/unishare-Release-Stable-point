@@ -7,7 +7,7 @@ import {
 
 import type { UserRole } from "../../../types/roles";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 interface ProtectedRouteProps {
   roles?: UserRole[];

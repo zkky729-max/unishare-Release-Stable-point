@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+
+import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
 import {
@@ -41,13 +42,8 @@ export default function FacultiesManagementPage() {
   // DATA
   // ===================================================
 
-  const [faculties, setFaculties] = useState<AdminFaculty[]>(
-    []
-  );
-
-  const [universities, setUniversities] = useState<
-    AdminUniversity[]
-  >([]);
+  const [faculties, setFaculties] = useState<AdminFaculty[]>([]);
+  const [universities, setUniversities] = useState<AdminUniversity[]>([]);
 
   // ===================================================
   // FORM
@@ -64,13 +60,10 @@ export default function FacultiesManagementPage() {
   // ===================================================
 
   const [loading, setLoading] = useState(true);
-  const [loadingUniversities, setLoadingUniversities] =
-    useState(true);
+  const [loadingUniversities, setLoadingUniversities] = useState(true);
 
   const [creating, setCreating] = useState(false);
-  const [deletingId, setDeletingId] = useState<string | null>(
-    null
-  );
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -79,7 +72,7 @@ export default function FacultiesManagementPage() {
   // LOAD UNIVERSITIES
   // ===================================================
 
-  async function loadUniversities() {
+  const loadUniversities = useCallback(async () => {
     try {
       setLoadingUniversities(true);
 
@@ -88,14 +81,11 @@ export default function FacultiesManagementPage() {
       setUniversities(data);
 
       // اختيار أول جامعة تلقائيًا إذا كانت موجودة
-      if (data.length > 0 && !universityId) {
-        setUniversityId(data[0].id);
-      }
-    } catch (err) {
-      console.error(
-        "ADMIN UNIVERSITIES LOAD ERROR:",
-        err
+      setUniversityId((current) =>
+        data.length > 0 && !current ? data[0].id : current
       );
+    } catch (err) {
+      console.error("ADMIN UNIVERSITIES LOAD ERROR:", err);
 
       setError(
         err instanceof Error
@@ -105,13 +95,13 @@ export default function FacultiesManagementPage() {
     } finally {
       setLoadingUniversities(false);
     }
-  }
+  }, []);
 
   // ===================================================
   // LOAD FACULTIES
   // ===================================================
 
-  async function loadFaculties() {
+  const loadFaculties = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -120,10 +110,7 @@ export default function FacultiesManagementPage() {
 
       setFaculties(data);
     } catch (err) {
-      console.error(
-        "ADMIN FACULTIES LOAD ERROR:",
-        err
-      );
+      console.error("ADMIN FACULTIES LOAD ERROR:", err);
 
       setError(
         err instanceof Error
@@ -133,7 +120,7 @@ export default function FacultiesManagementPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   // ===================================================
   // INITIAL LOAD
@@ -144,7 +131,7 @@ export default function FacultiesManagementPage() {
       loadFaculties(),
       loadUniversities(),
     ]);
-  }, []);
+  }, [loadFaculties, loadUniversities]);
 
   // ===================================================
   // AUTO GENERATE SLUG
@@ -198,8 +185,7 @@ export default function FacultiesManagementPage() {
 
     // التأكد أن الجامعة المختارة موجودة
     const selectedUniversity = universities.find(
-      (university) =>
-        university.id === cleanUniversityId
+      (university) => university.id === cleanUniversityId
     );
 
     if (!selectedUniversity) {
@@ -214,10 +200,8 @@ export default function FacultiesManagementPage() {
         name: cleanName,
         university_id: cleanUniversityId,
         slug: cleanSlug,
-        description:
-          cleanDescription || null,
-        logo_url:
-          cleanLogoUrl || null,
+        description: cleanDescription || null,
+        logo_url: cleanLogoUrl || null,
       });
 
       // إضافة الكلية للقائمة مباشرة
@@ -239,10 +223,7 @@ export default function FacultiesManagementPage() {
         `Faculty "${faculty.name}" created successfully under "${selectedUniversity.name}".`
       );
     } catch (err) {
-      console.error(
-        "ADMIN FACULTY CREATE ERROR:",
-        err
-      );
+      console.error("ADMIN FACULTY CREATE ERROR:", err);
 
       setError(
         err instanceof Error
@@ -282,19 +263,14 @@ export default function FacultiesManagementPage() {
       await deleteAdminFaculty(faculty.id);
 
       setFaculties((current) =>
-        current.filter(
-          (item) => item.id !== faculty.id
-        )
+        current.filter((item) => item.id !== faculty.id)
       );
 
       setSuccess(
         `Faculty "${faculty.name}" deleted successfully.`
       );
     } catch (err) {
-      console.error(
-        "ADMIN FACULTY DELETE ERROR:",
-        err
-      );
+      console.error("ADMIN FACULTY DELETE ERROR:", err);
 
       setError(
         err instanceof Error
@@ -417,9 +393,7 @@ export default function FacultiesManagementPage() {
                 id="faculty-university"
                 value={universityId}
                 onChange={(event) =>
-                  setUniversityId(
-                    event.target.value
-                  )
+                  setUniversityId(event.target.value)
                 }
                 disabled={creating}
                 className="w-full rounded-xl border bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-60"
@@ -428,19 +402,17 @@ export default function FacultiesManagementPage() {
                   اختر الجامعة
                 </option>
 
-                {universities.map(
-                  (university) => (
-                    <option
-                      key={university.id}
-                      value={university.id}
-                    >
-                      {university.name}
-                      {university.city
-                        ? ` — ${university.city}`
-                        : ""}
-                    </option>
-                  )
-                )}
+                {universities.map((university) => (
+                  <option
+                    key={university.id}
+                    value={university.id}
+                  >
+                    {university.name}
+                    {university.city
+                      ? ` — ${university.city}`
+                      : ""}
+                  </option>
+                ))}
               </select>
             )}
 
@@ -467,9 +439,7 @@ export default function FacultiesManagementPage() {
               type="text"
               value={name}
               onChange={(event) =>
-                handleNameChange(
-                  event.target.value
-                )
+                handleNameChange(event.target.value)
               }
               placeholder="مثال: كلية العلوم الاقتصادية والتجارية وعلوم التسيير"
               disabled={creating}
@@ -527,9 +497,7 @@ export default function FacultiesManagementPage() {
               id="faculty-description"
               value={description}
               onChange={(event) =>
-                setDescription(
-                  event.target.value
-                )
+                setDescription(event.target.value)
               }
               placeholder="وصف الكلية..."
               rows={4}
@@ -559,9 +527,7 @@ export default function FacultiesManagementPage() {
               type="url"
               value={logoUrl}
               onChange={(event) =>
-                setLogoUrl(
-                  event.target.value
-                )
+                setLogoUrl(event.target.value)
               }
               placeholder="https://..."
               disabled={creating}
@@ -660,13 +626,11 @@ export default function FacultiesManagementPage() {
 
           <div className="divide-y">
             {faculties.map((faculty) => {
-              const isDeleting =
-                deletingId === faculty.id;
+              const isDeleting = deletingId === faculty.id;
 
-              const universityName =
-                getUniversityName(
-                  faculty.university_id
-                );
+              const universityName = getUniversityName(
+                faculty.university_id
+              );
 
               return (
                 <div
@@ -681,15 +645,15 @@ export default function FacultiesManagementPage() {
                     <div className="flex items-center gap-3">
                       {faculty.logo_url ? (
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={faculty.logo_url}
                           alt={faculty.name}
                           className="h-10 w-10 shrink-0 rounded-lg border object-cover"
                         />
                       ) : (
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-sm font-semibold text-gray-500">
-                          {faculty.name
-                            .charAt(0)
-                            .toUpperCase()}
+                          {faculty.name.charAt(0).toUpperCase()}
                         </div>
                       )}
 
@@ -759,16 +723,10 @@ export default function FacultiesManagementPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        void handleDeleteFaculty(
-                          faculty
-                        )
+                        void handleDeleteFaculty(faculty)
                       }
-                      disabled={
-                        deletingId !== null
-                      }
-                      aria-disabled={
-                        deletingId !== null
-                      }
+                      disabled={deletingId !== null}
+                      aria-disabled={deletingId !== null}
                       className="inline-flex min-w-[110px] items-center justify-center rounded-lg border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:border-red-400 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-200 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isDeleting

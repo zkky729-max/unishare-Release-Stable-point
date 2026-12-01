@@ -15,10 +15,8 @@ import EmptyFeed from "../components/EmptyFeed";
 import FeedSkeleton from "../components/FeedSkeleton";
 import PostCard from "../components/PostCard";
 
-import {
-  FeedProvider,
-  useFeed,
-} from "../context/FeedContext";
+import { FeedProvider } from "../context/FeedContext";
+import { useFeed } from "../context/useFeed";
 
 // =====================================================
 // Props

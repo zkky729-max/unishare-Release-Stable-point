@@ -1,6 +1,15 @@
 import type { Request, Response } from "express";
+import type { AuthenticatedRequest } from "../middleware/auth.middleware.js";
 
 import { supabaseAdmin } from "../lib/supabaseAdmin.js";
+
+export const ALLOWED_ROLES = [
+  "student",
+  "elite_student",
+  "professor",
+  "admin",
+] as const;
+
 // =====================================================
 // HELPERS
 // =====================================================
@@ -211,64 +220,113 @@ export async function updateUserRole(
       });
     }
 
-    if (!isNonEmptyString(role)) {
-      return res.status(400).json({
-        success: false,
-        message: "Role is required.",
-      });
-    }
-
-    const allowedRoles = [
-      "student",
-      "admin",
-      "moderator",
-    ];
-
-    if (!allowedRoles.includes(role.trim())) {
+    if (
+      typeof role !== "string" ||
+      !ALLOWED_ROLES.includes(
+        role.trim() as (typeof ALLOWED_ROLES)[number]
+      )
+    ) {
       return res.status(400).json({
         success: false,
         message: "Invalid role.",
+        allowedRoles: ALLOWED_ROLES,
       });
     }
 
-    const { data, error } = await supabaseAdmin
-      .from("profiles")
-      .update({
-        role: role.trim(),
-      })
-      .eq("user_id", userId.trim())
-      .select("*")
-      .maybeSingle();
+    const authenticatedReq = req as AuthenticatedRequest;
+    const actorId = authenticatedReq.user?.id;
 
-    if (error) {
-      console.error(
-        "UPDATE USER ROLE ERROR:",
-        error
-      );
+    if (!actorId) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
+    }
 
+    if (actorId === userId.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "You cannot change your own role.",
+      });
+    }
+
+    const { data: targetProfile, error: targetError } =
+      await supabaseAdmin
+        .from("profiles")
+        .select("user_id, role")
+        .eq("user_id", userId.trim())
+        .maybeSingle();
+
+    if (targetError) {
+      console.error("USER ROLE LOOKUP ERROR:", targetError);
       return res.status(500).json({
         success: false,
-        message: error.message,
+        message: "Failed to verify the target user's role.",
       });
     }
 
-    if (!data) {
+    if (!targetProfile) {
       return res.status(404).json({
         success: false,
-        message: "User not found.",
+        message: "User profile not found.",
       });
     }
+
+    if (
+      targetProfile.role === "admin" &&
+      role.trim() !== "admin"
+    ) {
+      const { count, error: countError } =
+        await supabaseAdmin
+          .from("profiles")
+          .select("user_id", { count: "exact", head: true })
+          .eq("role", "admin");
+
+      if (countError) {
+        console.error("ADMIN COUNT ERROR:", countError);
+        return res.status(500).json({
+          success: false,
+          message: "Unable to verify the number of administrators.",
+        });
+      }
+
+      if ((count ?? 0) <= 1) {
+        return res.status(400).json({
+          success: false,
+          message: "The last administrator cannot be demoted.",
+        });
+      }
+    }
+
+    const { data, error } = await supabaseAdmin.rpc(
+      "admin_update_user_role",
+      {
+        p_user_id: userId.trim(),
+        p_new_role: role.trim(),
+        p_changed_by: actorId,
+      }
+    );
+
+    if (error) {
+      console.error("UPDATE USER ROLE ERROR:", error);
+      const isLastAdmin = error.message.includes("LAST_ADMIN_PROTECTED");
+      return res.status(isLastAdmin ? 400 : 500).json({
+        success: false,
+        message: isLastAdmin
+          ? "The last administrator cannot be demoted."
+          : "Failed to update user role. Ensure the role-history SQL migration has been applied.",
+      });
+    }
+
+    const updatedProfile = Array.isArray(data) ? data[0] : data;
 
     return res.status(200).json({
       success: true,
-      data,
+      message: "User role updated successfully.",
+      data: updatedProfile,
     });
   } catch (error) {
-    console.error(
-      "UPDATE USER ROLE EXCEPTION:",
-      error
-    );
-
+    console.error("UPDATE USER ROLE EXCEPTION:", error);
     return res.status(500).json({
       success: false,
       message:
@@ -297,20 +355,81 @@ export async function deleteUser(
       });
     }
 
-    const { error: authError } =
-      await supabaseAdmin.auth.admin.deleteUser(
-        userId.trim()
-      );
+    const authenticatedReq = req as AuthenticatedRequest;
+    const actorId = authenticatedReq.user?.id;
 
-    if (authError) {
-      console.error(
-        "DELETE AUTH USER ERROR:",
-        authError
-      );
+    if (!actorId) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
+    }
 
+    const targetId = userId.trim();
+
+    if (actorId === targetId) {
+      return res.status(400).json({
+        success: false,
+        message: "You cannot delete your own account.",
+      });
+    }
+
+    const { data: targetProfile, error: targetError } =
+      await supabaseAdmin
+        .from("profiles")
+        .select("user_id, role")
+        .eq("user_id", targetId)
+        .maybeSingle();
+
+    if (targetError) {
+      console.error("DELETE USER LOOKUP ERROR:", targetError);
       return res.status(500).json({
         success: false,
-        message: authError.message,
+        message: "Failed to verify the target user.",
+      });
+    }
+
+    if (!targetProfile) {
+      return res.status(404).json({
+        success: false,
+        message: "User profile not found.",
+      });
+    }
+
+    if (targetProfile.role === "admin") {
+      const { count, error: countError } =
+        await supabaseAdmin
+          .from("profiles")
+          .select("user_id", { count: "exact", head: true })
+          .eq("role", "admin");
+
+      if (countError) {
+        console.error("ADMIN COUNT ERROR:", countError);
+        return res.status(500).json({
+          success: false,
+          message: "Unable to verify the number of administrators.",
+        });
+      }
+
+      if ((count ?? 0) <= 1) {
+        return res.status(400).json({
+          success: false,
+          message: "The last administrator cannot be deleted.",
+        });
+      }
+    }
+
+    const { error: authError } =
+      await supabaseAdmin.auth.admin.deleteUser(targetId);
+
+    if (authError) {
+      console.error("DELETE AUTH USER ERROR:", authError);
+      const isLastAdmin = authError.message.includes("LAST_ADMIN_PROTECTED");
+      return res.status(isLastAdmin ? 400 : 500).json({
+        success: false,
+        message: isLastAdmin
+          ? "The last administrator cannot be deleted."
+          : authError.message,
       });
     }
 
@@ -319,11 +438,7 @@ export async function deleteUser(
       message: "User deleted successfully.",
     });
   } catch (error) {
-    console.error(
-      "DELETE USER EXCEPTION:",
-      error
-    );
-
+    console.error("DELETE USER EXCEPTION:", error);
     return res.status(500).json({
       success: false,
       message:

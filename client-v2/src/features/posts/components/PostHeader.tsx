@@ -56,7 +56,7 @@ export default function PostHeader({
               shadow-sm
             "
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={
                 author.avatar ||
                 "/avatars/default.png"

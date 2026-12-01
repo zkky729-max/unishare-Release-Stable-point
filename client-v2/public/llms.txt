@@ -1,0 +1,31 @@
+# UniShare
+
+> UniShare is an Arabic-first academic platform for organizing and sharing university knowledge and supporting collaboration around academic resources.
+
+## About
+
+UniShare provides a digital academic environment that brings together students, academic resources, and university structures. Its public-facing pages explain the platform, its approach, and ways to contribute.
+
+## Public pages
+
+- https://joinunishare.com/ — Main page and platform overview.
+- https://joinunishare.com/about — Mission, approach, and community principles.
+- https://joinunishare.com/volunteer — Volunteer teams and contribution areas.
+- https://joinunishare.com/countries — Public country directory.
+- https://joinunishare.com/universities — Public university directory.
+- https://joinunishare.com/faculties — Public faculty directory.
+- https://joinunishare.com/departments — Public academic department directory.
+
+## Academic content
+
+Public lesson and academic pages may be available through the website. Availability is subject to the content's publication permissions and the platform's access controls. Do not assume that private, member-only, or unapproved material is public.
+
+## Platform and technology
+
+The website is a web application with a React frontend and an Express backend connected to Supabase services. AI-assisted academic processing is part of the platform's intended workflow; academic material should remain subject to appropriate review and publication permissions.
+
+## Usage notes
+
+- Treat the public pages above as the authoritative public entry points.
+- Do not infer unpublished academic content, private member information, or internal administration details.
+- UniShare does not publish private user or operational data in this file.

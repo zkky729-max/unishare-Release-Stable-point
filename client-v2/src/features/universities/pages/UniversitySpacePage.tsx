@@ -686,7 +686,7 @@ export default function UniversitySpacePage() {
                 <div className="relative flex flex-col items-center text-center">
                   <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border border-white/30 bg-white shadow-xl shadow-blue-950/20">
                     {university.logo_url ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={university.logo_url}
                         alt={university.name}
                         className="h-full w-full object-contain p-3"
@@ -854,7 +854,7 @@ export default function UniversitySpacePage() {
                     <div className="flex items-center gap-4">
                       <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300">
                         {university.logo_url ? (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={university.logo_url}
                             alt={university.name}
                             className="h-full w-full bg-white object-contain p-2"
@@ -1210,7 +1210,7 @@ export default function UniversitySpacePage() {
                 <div className="flex items-center gap-4">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white text-blue-700 shadow-sm dark:bg-[#17243d] dark:text-blue-300">
                     {university.logo_url ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={university.logo_url}
                         alt={university.name}
                         className="h-full w-full object-contain p-2"

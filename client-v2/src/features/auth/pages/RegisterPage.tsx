@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 
 import AuthLayout from "../components/AuthLayout";
-import RegisterForm from "../../../auth/components/RegisterForm";
+import RegisterForm from "../components/RegisterForm";
 
 export default function RegisterPage() {
   return (

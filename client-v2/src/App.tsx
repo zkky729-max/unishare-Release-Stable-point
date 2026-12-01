@@ -1,13 +1,14 @@
 
 import {
   BrowserRouter,
-  Navigate,
   Route,
   Routes,
   useLocation,
 } from "react-router-dom";
 
 import { useEffect } from "react";
+import SeoManager from "./components/seo/SeoManager";
+import NotFoundPage from "./features/not-found/NotFoundPage";
 
 // =====================================================
 // SCROLL TO TOP
@@ -57,10 +58,6 @@ import Dashboard from "./features/dashboard/pages/Dashboard";
 import Profile from "./features/profile/pages/Profile";
 import CompleteProfilePage from "./features/profile/pages/CompleteProfilePage";
 import EditProfile from "./features/profile/pages/EditProfile";
-
-// AVATAR
-
-import CreateAvatar from "./features/avatar/pages/CreateAvatar";
 
 // POSTS / FEED
 
@@ -123,6 +120,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <SeoManager />
 
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -145,8 +143,6 @@ export default function App() {
         <Route path="/register" element={<RegisterPage />} />
 
         <Route path="/complete-profile" element={<CompleteProfilePage />} />
-
-        <Route path="/create-avatar" element={<CreateAvatar />} />
 
         <Route path="/countries" element={<CountriesPage />} />
 
@@ -218,7 +214,7 @@ export default function App() {
 
         <Route
           path="*"
-          element={<Navigate to="/" replace />}
+          element={<NotFoundPage />}
         />
       </Routes>
     </BrowserRouter>

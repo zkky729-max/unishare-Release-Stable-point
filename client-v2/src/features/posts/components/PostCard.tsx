@@ -13,7 +13,7 @@ import {
   Loader2,
 } from "lucide-react";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import type { Post } from "../types/post";
 
@@ -100,47 +100,47 @@ export default function PostCard({
   // Close Image
   // ===================================================
 
-  function closeImage() {
+  const closeImage = useCallback(() => {
     setSelectedImageIndex(null);
-  }
+  }, []);
 
   // ===================================================
   // Previous Image
   // ===================================================
 
-  function showPreviousImage() {
-    if (
-      selectedImageIndex === null ||
-      postImages.length <= 1
-    ) {
-      return;
-    }
+  const showPreviousImage = useCallback(() => {
+    setSelectedImageIndex(currentIndex => {
+      if (
+        currentIndex === null ||
+        postImages.length <= 1
+      ) {
+        return currentIndex;
+      }
 
-    setSelectedImageIndex(
-      selectedImageIndex === 0
+      return currentIndex === 0
         ? postImages.length - 1
-        : selectedImageIndex - 1
-    );
-  }
+        : currentIndex - 1;
+    });
+  }, [postImages.length]);
 
   // ===================================================
   // Next Image
   // ===================================================
 
-  function showNextImage() {
-    if (
-      selectedImageIndex === null ||
-      postImages.length <= 1
-    ) {
-      return;
-    }
+  const showNextImage = useCallback(() => {
+    setSelectedImageIndex(currentIndex => {
+      if (
+        currentIndex === null ||
+        postImages.length <= 1
+      ) {
+        return currentIndex;
+      }
 
-    setSelectedImageIndex(
-      selectedImageIndex === postImages.length - 1
+      return currentIndex === postImages.length - 1
         ? 0
-        : selectedImageIndex + 1
-    );
-  }
+        : currentIndex + 1;
+    });
+  }, [postImages.length]);
 
   // ===================================================
   // Keyboard controls
@@ -176,7 +176,7 @@ export default function PostCard({
         handleKeyDown
       );
     };
-  }, [selectedImageIndex]);
+  }, [selectedImageIndex, closeImage, showNextImage, showPreviousImage]);
 
   // ===================================================
   // Edit

@@ -74,7 +74,7 @@ export default function UniversityCard({
       >
 
         {university.logo_url ? (
-          <img
+          <img loading="lazy" decoding="async"
             src={university.logo_url}
             alt={university.name}
             className="

@@ -542,7 +542,7 @@ function SemesterPostCard({
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {post.author.avatar ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={post.author.avatar}
                 alt=""
                 className="h-11 w-11 shrink-0 rounded-full border border-cyan-300/20 object-cover shadow-[0_0_18px_-8px_rgba(34,211,238,0.5)]"
@@ -624,7 +624,7 @@ function SemesterPostCard({
         {post.images_urls && post.images_urls.length > 0 && (
           <div className="mt-5 grid gap-2 sm:grid-cols-2">
             {post.images_urls.map((image, index) => (
-              <img
+              <img loading="lazy" decoding="async"
                 key={`${image}-${index}`}
                 src={image}
                 alt=""

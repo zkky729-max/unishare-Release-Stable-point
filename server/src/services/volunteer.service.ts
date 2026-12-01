@@ -1,5 +1,5 @@
 
-import { supabaseAdmin } from "../lib/supabase.js";
+import { supabaseAdmin } from "../lib/supabaseAdmin.js";
 // =====================================================
 // TYPES
 // =====================================================

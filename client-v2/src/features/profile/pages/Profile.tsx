@@ -559,7 +559,7 @@ export default function Profile({
                   <div className="relative h-32 w-32 overflow-hidden rounded-[2rem] border-4 border-white/20 bg-gradient-to-br from-blue-500 to-violet-600 shadow-[0_0_45px_rgba(59,130,246,.35)] sm:h-36 sm:w-36">
 
                     {profile.avatar_url ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={profile.avatar_url}
                         alt={displayName}
                         className="h-full w-full object-cover"

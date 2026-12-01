@@ -1066,7 +1066,7 @@ export default function GroupChatPage() {
 
             <div className="w-12 h-12 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center">
               {group.avatar_url ? (
-                <img
+                <img loading="lazy" decoding="async"
                   src={group.avatar_url}
                   alt={group.name}
                   className="w-full h-full object-cover"
@@ -1154,7 +1154,7 @@ export default function GroupChatPage() {
                     }
                   >
                     {profile?.avatar_url ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={profile.avatar_url}
                         alt=""
                         className="w-full h-full object-cover"
@@ -1474,7 +1474,7 @@ export default function GroupChatPage() {
                             className={`w-8 h-8 rounded-full overflow-hidden flex items-center justify-center ${senderColor.avatar}`}
                           >
                             {sender?.avatar_url ? (
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={sender.avatar_url}
                                 alt=""
                                 className="w-full h-full object-cover"
@@ -1765,7 +1765,7 @@ export default function GroupChatPage() {
                     {ownMessage && (
                       <div className="w-8 h-8 shrink-0 rounded-full overflow-hidden bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
                         {sender?.avatar_url ? (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={sender.avatar_url}
                             alt=""
                             className="w-full h-full object-cover"

@@ -1,3 +1,4 @@
+
 import {
   useEffect,
   useRef,
@@ -23,14 +24,10 @@ import {
 } from "lucide-react";
 
 import { supabase } from "../../../lib/supabaseClient";
+import { useAuth } from "../../auth/context/useAuth";
+import { useFeed } from "../context/useFeed";
 
-import { useAuth } from "../../auth/context/AuthContext";
-
-import { useFeed } from "../context/FeedContext";
-
-import type {
-  AcademicPostType,
-} from "../types/post";
+import type { AcademicPostType } from "../types/post";
 
 // =====================================================
 // Props
@@ -124,6 +121,7 @@ export default function AcademicComposer({
 }: AcademicComposerProps) {
   const { createPost } = useFeed();
   const { user, loading: authLoading } = useAuth();
+  const userId = user?.id;
 
   // ===================================================
   // Form State
@@ -132,62 +130,32 @@ export default function AcademicComposer({
   const [academicType, setAcademicType] =
     useState<AcademicPostType>("lesson");
 
-  const [subjectId, setSubjectId] =
-    useState("");
-
-  const [subjectName, setSubjectName] =
-    useState("");
-
-  const [lessonTitle, setLessonTitle] =
-    useState("");
-
-  const [teacherName, setTeacherName] =
-    useState("");
-
-  const [academicYear, setAcademicYear] =
-    useState("2025/2026");
-
-  const [content, setContent] =
-    useState("");
-
-  const [images, setImages] =
-    useState<File[]>([]);
-
-  const [pdf, setPdf] =
-    useState<File | null>(null);
+  const [subjectId, setSubjectId] = useState("");
+  const [subjectName, setSubjectName] = useState("");
+  const [lessonTitle, setLessonTitle] = useState("");
+  const [teacherName, setTeacherName] = useState("");
+  const [academicYear, setAcademicYear] = useState("2025/2026");
+  const [content, setContent] = useState("");
+  const [images, setImages] = useState<File[]>([]);
+  const [pdf, setPdf] = useState<File | null>(null);
 
   // ===================================================
   // Academic Data State
   // ===================================================
 
-  const [modules, setModules] =
-    useState<AcademicModule[]>([]);
-
-  const [subjects, setSubjects] =
-    useState<AcademicSubject[]>([]);
-
-  const [loadingAcademicData, setLoadingAcademicData] =
-    useState(false);
+  const [modules, setModules] = useState<AcademicModule[]>([]);
+  const [subjects, setSubjects] = useState<AcademicSubject[]>([]);
+  const [loadingAcademicData, setLoadingAcademicData] = useState(false);
 
   // ===================================================
   // UI State
   // ===================================================
 
-  const [loading, setLoading] =
-    useState(false);
-
-  const [checkingSemester, setCheckingSemester] =
-    useState(true);
-
-  const [semesterValid, setSemesterValid] =
-    useState(false);
-
-  const [semester, setSemester] =
-    useState<SemesterInfo | null>(null);
-
-  const [message, setMessage] =
-    useState<string | null>(null);
-
+  const [loading, setLoading] = useState(false);
+  const [checkingSemester, setCheckingSemester] = useState(true);
+  const [semesterValid, setSemesterValid] = useState(false);
+  const [semester, setSemester] = useState<SemesterInfo | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
   const [messageType, setMessageType] =
     useState<"success" | "error" | null>(null);
 
@@ -195,11 +163,8 @@ export default function AcademicComposer({
   // Refs
   // ===================================================
 
-  const imageInputRef =
-    useRef<HTMLInputElement | null>(null);
-
-  const pdfInputRef =
-    useRef<HTMLInputElement | null>(null);
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
+  const pdfInputRef = useRef<HTMLInputElement | null>(null);
 
   // ===================================================
   // Validate Semester
@@ -226,7 +191,7 @@ export default function AcademicComposer({
         return;
       }
 
-      if (!user) {
+      if (!userId) {
         setCheckingSemester(false);
         setSemesterValid(false);
         setMessage("يجب تسجيل الدخول أولًا.");
@@ -236,18 +201,12 @@ export default function AcademicComposer({
 
       if (!semesterId) {
         setCheckingSemester(false);
-
-        setMessage(
-          "تعذر تحديد السداسي الحالي."
-        );
-
+        setMessage("تعذر تحديد السداسي الحالي.");
         setMessageType("error");
-
         return;
       }
 
       try {
-
         // ---------------------------------------------
         // Profile
         // ---------------------------------------------
@@ -258,7 +217,7 @@ export default function AcademicComposer({
         } = await supabase
           .from("profiles")
           .select("specialty_id, role")
-          .eq("user_id", user.id)
+          .eq("user_id", userId)
           .maybeSingle();
 
         if (profileError) {
@@ -266,17 +225,13 @@ export default function AcademicComposer({
         }
 
         if (!profile) {
-          throw new Error(
-            "لم يتم العثور على الملف الشخصي."
-          );
+          throw new Error("لم يتم العثور على الملف الشخصي.");
         }
 
         // الأدمن لا يحتاج إلى تخصص محدد لأنه يستطيع النشر
         // في جميع التخصصات والسداسيات.
         if (profile.role !== "admin" && !profile.specialty_id) {
-          throw new Error(
-            "لم يتم تحديد تخصصك في الملف الشخصي."
-          );
+          throw new Error("لم يتم تحديد تخصصك في الملف الشخصي.");
         }
 
         // ---------------------------------------------
@@ -305,33 +260,26 @@ export default function AcademicComposer({
         }
 
         if (!semesterData) {
-          throw new Error(
-            "السداسي المطلوب غير موجود."
-          );
+          throw new Error("السداسي المطلوب غير موجود.");
         }
 
-        const levelData =
-          Array.isArray(semesterData.levels)
-            ? semesterData.levels[0]
-            : semesterData.levels;
+        const levelData = Array.isArray(semesterData.levels)
+          ? semesterData.levels[0]
+          : semesterData.levels;
 
         const semesterSpecialtyId =
           levelData?.specialty_id ?? null;
 
         if (!semesterSpecialtyId) {
-          throw new Error(
-            "تعذر تحديد تخصص هذا السداسي."
-          );
+          throw new Error("تعذر تحديد تخصص هذا السداسي.");
         }
 
         const semesterInfo: SemesterInfo = {
           id: semesterData.id,
           name: semesterData.name,
-          semester_number:
-            semesterData.semester_number,
+          semester_number: semesterData.semester_number,
           level_id: semesterData.level_id,
-          specialty_id:
-            semesterSpecialtyId,
+          specialty_id: semesterSpecialtyId,
         };
 
         if (cancelled) {
@@ -349,13 +297,8 @@ export default function AcademicComposer({
           profile.specialty_id !== semesterSpecialtyId
         ) {
           setSemesterValid(false);
-
-          setMessage(
-            "هذا السداسي لا ينتمي إلى تخصصك."
-          );
-
+          setMessage("هذا السداسي لا ينتمي إلى تخصصك.");
           setMessageType("error");
-
           return;
         }
 
@@ -363,10 +306,7 @@ export default function AcademicComposer({
         setMessage(null);
         setMessageType(null);
       } catch (error) {
-        console.error(
-          "VALIDATE SEMESTER ERROR:",
-          error
-        );
+        console.error("VALIDATE SEMESTER ERROR:", error);
 
         if (cancelled) {
           return;
@@ -393,7 +333,7 @@ export default function AcademicComposer({
     return () => {
       cancelled = true;
     };
-  }, [semesterId, authLoading, user?.id]);
+  }, [semesterId, authLoading, userId]);
 
   // ===================================================
   // Load Modules + Subjects
@@ -452,10 +392,9 @@ export default function AcademicComposer({
           return;
         }
 
-        const moduleIds =
-          loadedModules.map(
-            (module) => module.id
-          );
+        const moduleIds = loadedModules.map(
+          (module) => module.id
+        );
 
         const {
           data: subjectsData,
@@ -485,10 +424,7 @@ export default function AcademicComposer({
 
         setSubjects(loadedSubjects);
       } catch (error) {
-        console.error(
-          "LOAD ACADEMIC DATA ERROR:",
-          error
-        );
+        console.error("LOAD ACADEMIC DATA ERROR:", error);
 
         if (cancelled) {
           return;
@@ -525,20 +461,15 @@ export default function AcademicComposer({
   function handleSubjectChange(
     event: ChangeEvent<HTMLSelectElement>
   ) {
-    const selectedId =
-      event.target.value;
+    const selectedId = event.target.value;
 
     setSubjectId(selectedId);
 
-    const selectedSubject =
-      subjects.find(
-        (subject) =>
-          subject.id === selectedId
-      );
-
-    setSubjectName(
-      selectedSubject?.name ?? ""
+    const selectedSubject = subjects.find(
+      (subject) => subject.id === selectedId
     );
+
+    setSubjectName(selectedSubject?.name ?? "");
   }
 
   // ===================================================
@@ -548,17 +479,14 @@ export default function AcademicComposer({
   function handleImagesChange(
     event: ChangeEvent<HTMLInputElement>
   ) {
-    const files = Array.from(
-      event.target.files ?? []
-    );
+    const files = Array.from(event.target.files ?? []);
 
     if (!files.length) {
       return;
     }
 
-    const validImages = files.filter(
-      (file) =>
-        file.type.startsWith("image/")
+    const validImages = files.filter((file) =>
+      file.type.startsWith("image/")
     );
 
     setImages((current) => [
@@ -572,8 +500,7 @@ export default function AcademicComposer({
   function removeImage(index: number) {
     setImages((current) =>
       current.filter(
-        (_, currentIndex) =>
-          currentIndex !== index
+        (_, currentIndex) => currentIndex !== index
       )
     );
   }
@@ -585,28 +512,19 @@ export default function AcademicComposer({
   function handlePdfChange(
     event: ChangeEvent<HTMLInputElement>
   ) {
-    const file =
-      event.target.files?.[0] ?? null;
+    const file = event.target.files?.[0] ?? null;
 
     if (!file) {
       return;
     }
 
-    if (
-      file.type !==
-      "application/pdf"
-    ) {
-      setMessage(
-        "يرجى اختيار ملف PDF فقط."
-      );
-
+    if (file.type !== "application/pdf") {
+      setMessage("يرجى اختيار ملف PDF فقط.");
       setMessageType("error");
-
       return;
     }
 
     setPdf(file);
-
     event.target.value = "";
   }
 
@@ -647,32 +565,20 @@ export default function AcademicComposer({
     // -----------------------------------------------
 
     if (!semesterId) {
-      setMessage(
-        "تعذر تحديد السداسي الحالي."
-      );
-
+      setMessage("تعذر تحديد السداسي الحالي.");
       setMessageType("error");
-
       return;
     }
 
     if (checkingSemester) {
-      setMessage(
-        "جارٍ التحقق من السداسي، يرجى الانتظار."
-      );
-
+      setMessage("جارٍ التحقق من السداسي، يرجى الانتظار.");
       setMessageType("error");
-
       return;
     }
 
     if (!semesterValid) {
-      setMessage(
-        "لا يمكنك النشر في هذا السداسي."
-      );
-
+      setMessage("لا يمكنك النشر في هذا السداسي.");
       setMessageType("error");
-
       return;
     }
 
@@ -680,39 +586,24 @@ export default function AcademicComposer({
     // Clean Fields
     // -----------------------------------------------
 
-    const cleanSubjectName =
-      subjectName.trim();
-
-    const cleanLessonTitle =
-      lessonTitle.trim();
-
-    const cleanTeacherName =
-      teacherName.trim();
-
-    const cleanContent =
-      content.trim();
+    const cleanSubjectName = subjectName.trim();
+    const cleanLessonTitle = lessonTitle.trim();
+    const cleanTeacherName = teacherName.trim();
+    const cleanContent = content.trim();
 
     // -----------------------------------------------
     // Validation
     // -----------------------------------------------
 
     if (!subjectId) {
-      setMessage(
-        "اختر المقياس أولًا."
-      );
-
+      setMessage("اختر المقياس أولًا.");
       setMessageType("error");
-
       return;
     }
 
     if (!cleanSubjectName) {
-      setMessage(
-        "تعذر تحديد اسم المقياس."
-      );
-
+      setMessage("تعذر تحديد اسم المقياس.");
       setMessageType("error");
-
       return;
     }
 
@@ -720,42 +611,26 @@ export default function AcademicComposer({
       academicType === "lesson" &&
       !cleanLessonTitle
     ) {
-      setMessage(
-        "أدخل عنوان الدرس أولًا."
-      );
-
+      setMessage("أدخل عنوان الدرس أولًا.");
       setMessageType("error");
-
       return;
     }
 
     if (!cleanTeacherName) {
-      setMessage(
-        "أدخل اسم الأستاذ أولًا."
-      );
-
+      setMessage("أدخل اسم الأستاذ أولًا.");
       setMessageType("error");
-
       return;
     }
 
     if (!academicYear) {
-      setMessage(
-        "اختر السنة الدراسية."
-      );
-
+      setMessage("اختر السنة الدراسية.");
       setMessageType("error");
-
       return;
     }
 
     if (!cleanContent) {
-      setMessage(
-        "اكتب محتوى المنشور أولًا."
-      );
-
+      setMessage("اكتب محتوى المنشور أولًا.");
       setMessageType("error");
-
       return;
     }
 
@@ -768,46 +643,28 @@ export default function AcademicComposer({
 
       await createPost({
         content: cleanContent,
-
         images,
-
         pdf,
-
         audienceType: "semester",
-
         academicType,
-
         subjectId,
-
         lessonTitle:
           academicType === "lesson"
             ? cleanLessonTitle
             : null,
-
-        subjectName:
-          cleanSubjectName,
-
-        teacherName:
-          cleanTeacherName,
-
+        subjectName: cleanSubjectName,
+        teacherName: cleanTeacherName,
         academicYear,
-
         semesterId,
       });
 
       onSuccess?.();
       resetForm();
 
-      setMessage(
-        "تم نشر المحتوى بنجاح 🎉"
-      );
-
+      setMessage("تم نشر المحتوى بنجاح 🎉");
       setMessageType("success");
     } catch (error) {
-      console.error(
-        "ACADEMIC POST ERROR:",
-        error
-      );
+      console.error("ACADEMIC POST ERROR:", error);
 
       setMessage(
         error instanceof Error
@@ -840,7 +697,6 @@ export default function AcademicComposer({
       dir="rtl"
       className="future-composer relative overflow-hidden rounded-[28px] border border-cyan-300/15 bg-[#081426] shadow-[0_20px_70px_-35px_rgba(34,211,238,0.28)]"
     >
-
       <style>{`
         .future-composer {
           color: #e2e8f0;
@@ -957,9 +813,7 @@ export default function AcademicComposer({
         }
       `}</style>
 
-      {/* =================================================
-          Header
-      ================================================= */}
+      {/* Header */}
 
       <div
         className="
@@ -1037,20 +891,13 @@ export default function AcademicComposer({
               >
                 <GraduationCap size={15} />
 
-                <span>
-                  {semester.name}
-                </span>
+                <span>{semester.name}</span>
 
-                {semester.semester_number !==
-                  null && (
+                {semester.semester_number !== null && (
                   <>
-                    <span className="text-slate-300">
-                      •
-                    </span>
-
+                    <span className="text-slate-300">•</span>
                     <span>
-                      السداسي{" "}
-                      {semester.semester_number}
+                      السداسي {semester.semester_number}
                     </span>
                   </>
                 )}
@@ -1060,9 +907,7 @@ export default function AcademicComposer({
         </div>
       </div>
 
-      {/* =================================================
-          Validation
-      ================================================= */}
+      {/* Validation */}
 
       {checkingSemester && (
         <div
@@ -1081,45 +926,37 @@ export default function AcademicComposer({
         </div>
       )}
 
-      {!checkingSemester &&
-        semester &&
-        !semesterValid && (
-          <div
-            className="
-              border-b
-              border-red-100
-              bg-red-50
-              px-5
-              py-4
-              text-sm
-              font-medium
-              leading-6
-              text-red-700
-              sm:px-7
-            "
-          >
-            <div className="flex gap-2">
-              <span>⚠️</span>
-
-              <span>
-                {message ??
-                  "هذا السداسي لا ينتمي إلى تخصصك."}
-              </span>
-            </div>
+      {!checkingSemester && semester && !semesterValid && (
+        <div
+          className="
+            border-b
+            border-red-100
+            bg-red-50
+            px-5
+            py-4
+            text-sm
+            font-medium
+            leading-6
+            text-red-700
+            sm:px-7
+          "
+        >
+          <div className="flex gap-2">
+            <span>⚠️</span>
+            <span>
+              {message ?? "هذا السداسي لا ينتمي إلى تخصصك."}
+            </span>
           </div>
-        )}
+        </div>
+      )}
 
-      {/* =================================================
-          Form
-      ================================================= */}
+      {/* Form */}
 
       <form
         onSubmit={handleSubmit}
         className="space-y-7 p-5 sm:p-7"
       >
-        {/* =================================================
-            Academic Information
-        ================================================= */}
+        {/* Academic Information */}
 
         <div
           className="
@@ -1183,10 +1020,7 @@ export default function AcademicComposer({
                 <select
                   value={subjectId}
                   onChange={handleSubjectChange}
-                  disabled={
-                    formDisabled ||
-                    loadingAcademicData
-                  }
+                  disabled={formDisabled || loadingAcademicData}
                   className="
                     h-12
                     w-full
@@ -1213,37 +1047,29 @@ export default function AcademicComposer({
                     {loadingAcademicData
                       ? "جارٍ تحميل المقاييس..."
                       : subjects.length
-                      ? "اختر المقياس"
-                      : "لا توجد مقاييس لهذا السداسي"}
+                        ? "اختر المقياس"
+                        : "لا توجد مقاييس لهذا السداسي"}
                   </option>
 
                   {modules.map((module) => {
-                    const moduleSubjects =
-                      subjects.filter(
-                        (subject) =>
-                          subject.module_id ===
-                          module.id
-                      );
+                    const moduleSubjects = subjects.filter(
+                      (subject) => subject.module_id === module.id
+                    );
 
                     if (!moduleSubjects.length) {
                       return null;
                     }
 
                     return (
-                      <optgroup
-                        key={module.id}
-                        label={module.name}
-                      >
-                        {moduleSubjects.map(
-                          (subject) => (
-                            <option
-                              key={subject.id}
-                              value={subject.id}
-                            >
-                              {subject.name}
-                            </option>
-                          )
-                        )}
+                      <optgroup key={module.id} label={module.name}>
+                        {moduleSubjects.map((subject) => (
+                          <option
+                            key={subject.id}
+                            value={subject.id}
+                          >
+                            {subject.name}
+                          </option>
+                        ))}
                       </optgroup>
                     );
                   })}
@@ -1311,9 +1137,7 @@ export default function AcademicComposer({
                 <select
                   value={academicYear}
                   onChange={(event) =>
-                    setAcademicYear(
-                      event.target.value
-                    )
+                    setAcademicYear(event.target.value)
                   }
                   disabled={formDisabled}
                   className="
@@ -1339,10 +1163,7 @@ export default function AcademicComposer({
                   "
                 >
                   {academicYears.map((year) => (
-                    <option
-                      key={year}
-                      value={year}
-                    >
+                    <option key={year} value={year}>
                       {year}
                     </option>
                   ))}
@@ -1400,18 +1221,14 @@ export default function AcademicComposer({
 
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-indigo-800">
-                    {semester?.name ??
-                      "جارٍ التحقق..."}
+                    {semester?.name ?? "جارٍ التحقق..."}
                   </p>
 
-                  {semester &&
-                    semester.semester_number !==
-                      null && (
-                      <p className="text-[11px] text-indigo-500">
-                        السداسي{" "}
-                        {semester.semester_number}
-                      </p>
-                    )}
+                  {semester && semester.semester_number !== null && (
+                    <p className="text-[11px] text-indigo-500">
+                      السداسي {semester.semester_number}
+                    </p>
+                  )}
                 </div>
 
                 <Check
@@ -1422,9 +1239,8 @@ export default function AcademicComposer({
             </div>
           </div>
         </div>
-                {/* =================================================
-            Post Type
-        ================================================= */}
+
+        {/* Post Type */}
 
         <div>
           <div className="mb-4">
@@ -1439,9 +1255,7 @@ export default function AcademicComposer({
 
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {postTypes.map((type) => {
-              const selected =
-                academicType === type.value;
-
+              const selected = academicType === type.value;
               const Icon = type.icon;
 
               return (
@@ -1449,11 +1263,7 @@ export default function AcademicComposer({
                   key={type.value}
                   type="button"
                   disabled={formDisabled}
-                  onClick={() =>
-                    setAcademicType(
-                      type.value
-                    )
-                  }
+                  onClick={() => setAcademicType(type.value)}
                   className={`
                     relative
                     overflow-hidden
@@ -1465,7 +1275,6 @@ export default function AcademicComposer({
                     duration-200
                     disabled:cursor-not-allowed
                     disabled:opacity-50
-
                     ${
                       selected
                         ? "border-indigo-500 bg-indigo-50 shadow-sm ring-1 ring-indigo-500"
@@ -1535,9 +1344,7 @@ export default function AcademicComposer({
           </div>
         </div>
 
-        {/* =================================================
-            Content
-        ================================================= */}
+        {/* Content */}
 
         <div>
           <div className="mb-3 flex items-end justify-between gap-3">
@@ -1559,11 +1366,7 @@ export default function AcademicComposer({
 
           <textarea
             value={content}
-            onChange={(event) =>
-              setContent(
-                event.target.value
-              )
-            }
+            onChange={(event) => setContent(event.target.value)}
             disabled={formDisabled}
             rows={6}
             maxLength={10000}
@@ -1571,10 +1374,10 @@ export default function AcademicComposer({
               academicType === "lesson"
                 ? "اكتب الدرس أو المحاضرة أو أهم المعلومات التي تريد مشاركتها..."
                 : academicType === "summary"
-                ? "شارك ملخصك وأهم النقاط التي يمكن أن تساعد زملاءك..."
-                : academicType === "exam"
-                ? "اكتب وصفًا للامتحان أو المعلومات المهمة حوله..."
-                : "اكتب موضوع البحث أو المناقشة الأكاديمية والأفكار التي تريد طرحها..."
+                  ? "شارك ملخصك وأهم النقاط التي يمكن أن تساعد زملاءك..."
+                  : academicType === "exam"
+                    ? "اكتب وصفًا للامتحان أو المعلومات المهمة حوله..."
+                    : "اكتب موضوع البحث أو المناقشة الأكاديمية والأفكار التي تريد طرحها..."
             }
             className="
               min-h-[150px]
@@ -1602,9 +1405,7 @@ export default function AcademicComposer({
           />
         </div>
 
-        {/* =================================================
-            Attachments
-        ================================================= */}
+        {/* Attachments */}
 
         <div>
           <div className="mb-3">
@@ -1621,9 +1422,7 @@ export default function AcademicComposer({
             <button
               type="button"
               disabled={formDisabled}
-              onClick={() =>
-                imageInputRef.current?.click()
-              }
+              onClick={() => imageInputRef.current?.click()}
               className="
                 inline-flex
                 items-center
@@ -1652,9 +1451,7 @@ export default function AcademicComposer({
             <button
               type="button"
               disabled={formDisabled}
-              onClick={() =>
-                pdfInputRef.current?.click()
-              }
+              onClick={() => pdfInputRef.current?.click()}
               className="
                 inline-flex
                 items-center
@@ -1699,9 +1496,7 @@ export default function AcademicComposer({
           </div>
         </div>
 
-        {/* =================================================
-            Image Preview
-        ================================================= */}
+        {/* Image Preview */}
 
         {images.length > 0 && (
           <div
@@ -1737,9 +1532,7 @@ export default function AcademicComposer({
           </div>
         )}
 
-        {/* =================================================
-            PDF
-        ================================================= */}
+        {/* PDF */}
 
         {pdf && (
           <div
@@ -1779,10 +1572,7 @@ export default function AcademicComposer({
                 </p>
 
                 <p className="mt-0.5 text-xs text-slate-500">
-                  {(pdf.size / 1024 / 1024).toFixed(
-                    2
-                  )}{" "}
-                  MB
+                  {(pdf.size / 1024 / 1024).toFixed(2)} MB
                 </p>
               </div>
             </div>
@@ -1806,9 +1596,7 @@ export default function AcademicComposer({
           </div>
         )}
 
-        {/* =================================================
-            Footer
-        ================================================= */}
+        {/* Footer */}
 
         <div
           className="
@@ -1857,8 +1645,7 @@ export default function AcademicComposer({
               !content.trim() ||
               !subjectId ||
               !teacherName.trim() ||
-              (academicType === "lesson" &&
-                !lessonTitle.trim())
+              (academicType === "lesson" && !lessonTitle.trim())
             }
             className="
               inline-flex
@@ -1895,7 +1682,6 @@ export default function AcademicComposer({
                     border-t-transparent
                   "
                 />
-
                 جارٍ النشر...
               </>
             ) : (
@@ -1907,9 +1693,7 @@ export default function AcademicComposer({
           </button>
         </div>
 
-        {/* =================================================
-            Message
-        ================================================= */}
+        {/* Message */}
 
         {message && (
           <div
@@ -1922,7 +1706,6 @@ export default function AcademicComposer({
               py-3
               text-sm
               leading-6
-
               ${
                 messageType === "success"
                   ? "bg-emerald-50 text-emerald-700"
@@ -1931,10 +1714,7 @@ export default function AcademicComposer({
             `}
           >
             {messageType === "success" ? (
-              <Check
-                size={18}
-                className="mt-0.5 shrink-0"
-              />
+              <Check size={18} className="mt-0.5 shrink-0" />
             ) : (
               <span>⚠️</span>
             )}
@@ -1989,9 +1769,7 @@ function AcademicInput({
         <input
           type="text"
           value={value}
-          onChange={(event) =>
-            onChange(event.target.value)
-          }
+          onChange={(event) => onChange(event.target.value)}
           disabled={disabled}
           placeholder={placeholder}
           className="
@@ -2035,12 +1813,10 @@ function ImagePreview({
   onRemove: (index: number) => void;
   disabled?: boolean;
 }) {
-  const [previewUrl, setPreviewUrl] =
-    useState("");
+  const [previewUrl, setPreviewUrl] = useState("");
 
   useEffect(() => {
-    const url =
-      URL.createObjectURL(image);
+    const url = URL.createObjectURL(image);
 
     setPreviewUrl(url);
 
@@ -2076,9 +1852,7 @@ function ImagePreview({
       <button
         type="button"
         disabled={disabled}
-        onClick={() =>
-          onRemove(index)
-        }
+        onClick={() => onRemove(index)}
         className="
           absolute
           left-1.5
@@ -2101,8 +1875,5 @@ function ImagePreview({
         <X size={14} />
       </button>
     </div>
-    );
+  );
 }
-
-
-

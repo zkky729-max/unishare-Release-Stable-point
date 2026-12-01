@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# UniShare
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+UniShare is an academic community platform built as a pnpm monorepo with a React/Vite frontend and an Express/Supabase backend.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js version supported by the workspace dependencies (Node.js 22 LTS recommended).
+- pnpm.
+- Supabase project credentials.
+- Resend credentials for email delivery features.
 
-## React Compiler
+## Install dependencies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From the repository root:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Configure environment
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Create `server/.env` from `server/.env.example` and provide the required server-side values:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `RESEND_API_KEY`
+- `RESEND_FROM_EMAIL`
+- `VOLUNTEER_NOTIFICATION_EMAIL`
+- `CORS_ORIGINS` (comma-separated allowed origins)
+- `PORT`
+
+Create `client-v2/.env` from `client-v2/.env.example` and provide:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+- `VITE_API_URL` (the backend base URL, for example the local server URL during development)
+
+Never commit real environment files or expose the Supabase service-role key in frontend variables.
+
+## Run locally
+
+From the repository root:
+
+```bash
+pnpm dev
 ```
+
+The root script starts the server and frontend concurrently. The server defaults to port `3001`; Vite uses its configured development defaults.
+
+## Workspace commands
+
+```bash
+pnpm --filter server build
+pnpm --filter client-v2 build
+pnpm --filter client-v2 lint
+```
+
+## Database SQL
+
+SQL files in `server/sql/` are reviewed migration scripts. They are not executed automatically by the application. Review them against the live Supabase schema and apply them manually when approved.

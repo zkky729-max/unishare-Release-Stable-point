@@ -1,6 +1,5 @@
-import {
+﻿import {
   createContext,
-  useContext,
   useEffect,
   useState,
 } from "react";
@@ -254,11 +253,11 @@ export function AuthProvider({
           setUser(currentUser);
 
           /*
-           * لا ننفذ await مباشرة داخل
+           * Ù„Ø§ Ù†Ù†ÙØ° await Ù…Ø¨Ø§Ø´Ø±Ø© Ø¯Ø§Ø®Ù„
            * onAuthStateChange.
            *
-           * نترك callback سريعًا ثم نحمل
-           * profile بشكل منفصل.
+           * Ù†ØªØ±Ùƒ callback Ø³Ø±ÙŠØ¹Ù‹Ø§ Ø«Ù… Ù†Ø­Ù…Ù„
+           * profile Ø¨Ø´ÙƒÙ„ Ù…Ù†ÙØµÙ„.
            */
           setTimeout(() => {
             if (!mounted) {
@@ -394,11 +393,11 @@ export function AuthProvider({
           );
 
           /*
-           * نعيد تحميل Profile من قاعدة البيانات
-           * بدل الاعتماد على payload مباشرة.
+           * Ù†Ø¹ÙŠØ¯ ØªØ­Ù…ÙŠÙ„ Profile Ù…Ù† Ù‚Ø§Ø¹Ø¯Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª
+           * Ø¨Ø¯Ù„ Ø§Ù„Ø§Ø¹ØªÙ…Ø§Ø¯ Ø¹Ù„Ù‰ payload Ù…Ø¨Ø§Ø´Ø±Ø©.
            *
-           * هذا يضمن أن AuthContext يحصل
-           * على أحدث نسخة كاملة من Profile.
+           * Ù‡Ø°Ø§ ÙŠØ¶Ù…Ù† Ø£Ù† AuthContext ÙŠØ­ØµÙ„
+           * Ø¹Ù„Ù‰ Ø£Ø­Ø¯Ø« Ù†Ø³Ø®Ø© ÙƒØ§Ù…Ù„Ø© Ù…Ù† Profile.
            */
           await loadProfile(userId);
         }
@@ -464,19 +463,4 @@ export function AuthProvider({
   );
 }
 
-// =====================================================
-// useAuth
-// =====================================================
 
-export function useAuth() {
-  const context =
-    useContext(AuthContext);
-
-  if (!context) {
-    throw new Error(
-      "useAuth must be inside AuthProvider"
-    );
-  }
-
-  return context;
-}

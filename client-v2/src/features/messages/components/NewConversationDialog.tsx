@@ -689,7 +689,7 @@ export default function NewConversationDialog({
 
                       {user.avatarUrl ? (
 
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={
                             user.avatarUrl
                           }

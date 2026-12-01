@@ -48,9 +48,9 @@ export default function UniShareLogo({
             y2="105"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="50%" stopColor="#4F46E5" />
-            <stop offset="100%" stopColor="#06B6D4" />
+            <stop offset="0%" stopColor="var(--unishare-action)" />
+            <stop offset="50%" stopColor="var(--unishare-indigo)" />
+            <stop offset="100%" stopColor="var(--unishare-teal)" />
           </linearGradient>
 
           {/* =====================================================
@@ -65,8 +65,8 @@ export default function UniShareLogo({
             y2="90"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#3B82F6" />
-            <stop offset="100%" stopColor="#6366F1" />
+            <stop offset="0%" stopColor="var(--unishare-blue)" />
+            <stop offset="100%" stopColor="var(--unishare-indigo)" />
           </linearGradient>
 
           {/* =====================================================
@@ -82,13 +82,13 @@ export default function UniShareLogo({
           >
             <stop
               offset="0%"
-              stopColor="#06B6D4"
+              stopColor="var(--unishare-teal)"
               stopOpacity="0.35"
             />
 
             <stop
               offset="100%"
-              stopColor="#06B6D4"
+              stopColor="var(--unishare-teal)"
               stopOpacity="0"
             />
           </radialGradient>
@@ -133,7 +133,7 @@ export default function UniShareLogo({
 
         <path
           d="M88 30V45"
-          stroke="#2563EB"
+          stroke="var(--unishare-action)"
           strokeWidth="2.5"
           strokeLinecap="round"
         />
@@ -142,7 +142,7 @@ export default function UniShareLogo({
           cx="88"
           cy="48"
           r="3.2"
-          fill="#06B6D4"
+          fill="var(--unishare-teal)"
         />
 
         {/* OPEN BOOK */}
@@ -186,9 +186,9 @@ export default function UniShareLogo({
 
       {hasText && (
         <div className="flex flex-col leading-none">
-          <span className="text-2xl font-extrabold tracking-tight text-[#0B1B3A]">
+          <span className="text-2xl font-extrabold tracking-tight text-[var(--unishare-navy)]">
             Uni
-            <span className="bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--unishare-action)] via-[var(--unishare-indigo)] to-[var(--unishare-teal)] bg-clip-text text-transparent">
               Share
             </span>
           </span>
