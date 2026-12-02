@@ -18,6 +18,7 @@ export type CreatePostInput = {
   academicType?: AcademicPostType;
   subjectId?: string;
   subjectName?: string;
+  lessonId?: string | null;
   lessonTitle?: string | null;
   teacherName?: string;
   academicYear?: string;

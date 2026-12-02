@@ -28,6 +28,16 @@ import type {
   Lesson,
 } from "../api/lessons";
 
+import {
+  getPosts,
+} from "../../posts/api/getPosts";
+
+import PostCard from "../../posts/components/PostCard";
+
+import type {
+  Post,
+} from "../../posts/types/post";
+
 export default function LessonDetailsPage() {
   const params =
     useParams<{ id: string }>();
@@ -46,6 +56,12 @@ export default function LessonDetailsPage() {
 
   const [error, setError] =
     useState<string | null>(null);
+
+  const [lessonPosts, setLessonPosts] =
+    useState<Post[]>([]);
+
+  const [loadingLessonPosts, setLoadingLessonPosts] =
+    useState(false);
 
   const [isAuthenticated, setIsAuthenticated] =
     useState(false);
@@ -102,6 +118,52 @@ export default function LessonDetailsPage() {
 
     loadLesson(id);
   }, [id]);
+
+  // =====================================================
+  // LOAD POSTS LINKED TO THIS LESSON
+  // =====================================================
+
+  useEffect(() => {
+    if (!lesson?.id) {
+      setLessonPosts([]);
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadLessonPosts() {
+      try {
+        setLoadingLessonPosts(true);
+
+        const posts = await getPosts("all", {
+          lessonId: lesson!.id,
+        });
+
+        if (!cancelled) {
+          setLessonPosts(posts);
+        }
+      } catch (err) {
+        console.error(
+          "LOAD LESSON POSTS ERROR:",
+          err
+        );
+
+        if (!cancelled) {
+          setLessonPosts([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoadingLessonPosts(false);
+        }
+      }
+    }
+
+    loadLessonPosts();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [lesson?.id]);
 
   function handleBack() {
     if (lesson?.subject_id) {
@@ -379,6 +441,112 @@ export default function LessonDetailsPage() {
 
                   <p className="text-sm text-slate-500">
                     لا يوجد محتوى لهذا الدرس بعد.
+                  </p>
+
+                </div>
+              )}
+
+            </section>
+
+            {/* ملخصات الدرس */}
+
+            <section className="mt-10">
+
+              <div className="mb-5 flex items-center gap-2">
+
+                <div className="h-8 w-1 rounded-full bg-blue-600" />
+
+                <h2 className="text-lg font-bold text-slate-800">
+                  ملخصات الدرس
+                </h2>
+
+              </div>
+
+              {loadingLessonPosts ? (
+                <div className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8">
+
+                  <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
+
+                  <p className="text-sm text-slate-500">
+                    جاري تحميل المنشورات...
+                  </p>
+
+                </div>
+              ) : lessonPosts.filter(
+                  (post) => post.academicType === "summary"
+                ).length > 0 ? (
+                <div className="space-y-5">
+
+                  {lessonPosts
+                    .filter(
+                      (post) => post.academicType === "summary"
+                    )
+                    .map((post) => (
+                      <PostCard
+                        key={post.id}
+                        post={post}
+                      />
+                    ))}
+
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-7 text-center">
+
+                  <p className="text-sm text-slate-500">
+                    لا توجد ملخصات منشورة لهذا الدرس بعد.
+                  </p>
+
+                </div>
+              )}
+
+            </section>
+
+            {/* الامتحانات السابقة */}
+
+            <section className="mt-10">
+
+              <div className="mb-5 flex items-center gap-2">
+
+                <div className="h-8 w-1 rounded-full bg-indigo-600" />
+
+                <h2 className="text-lg font-bold text-slate-800">
+                  الامتحانات السابقة
+                </h2>
+
+              </div>
+
+              {loadingLessonPosts ? (
+                <div className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8">
+
+                  <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+
+                  <p className="text-sm text-slate-500">
+                    جاري تحميل المنشورات...
+                  </p>
+
+                </div>
+              ) : lessonPosts.filter(
+                  (post) => post.academicType === "exam"
+                ).length > 0 ? (
+                <div className="space-y-5">
+
+                  {lessonPosts
+                    .filter(
+                      (post) => post.academicType === "exam"
+                    )
+                    .map((post) => (
+                      <PostCard
+                        key={post.id}
+                        post={post}
+                      />
+                    ))}
+
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-7 text-center">
+
+                  <p className="text-sm text-slate-500">
+                    لا توجد امتحانات سابقة منشورة لهذا الدرس بعد.
                   </p>
 
                 </div>

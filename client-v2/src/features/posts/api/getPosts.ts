@@ -10,6 +10,7 @@ import type { FeedFilter } from "../types/feed";
 interface GetPostsOptions {
   semesterId?: string;
   universityId?: string;
+  lessonId?: string;
   limit?: number;
 }
 
@@ -48,6 +49,7 @@ interface PostRow {
   academic_type: string | null;
   subject_name: string | null;
   academic_year: string | null;
+  lesson_id: string | null;
 }
 
 // =====================================================
@@ -185,7 +187,8 @@ export async function getPosts(
       teacher_name,
       academic_type,
       subject_name,
-      academic_year
+      academic_year,
+      lesson_id
     `)
     .order("created_at", {
       ascending: false,
@@ -210,6 +213,17 @@ export async function getPosts(
     query = query.eq(
       "university_id",
       options.universityId
+    );
+  }
+
+  // ===================================================
+  // Lesson Filter
+  // ===================================================
+
+  if (options?.lessonId) {
+    query = query.eq(
+      "lesson_id",
+      options.lessonId
     );
   }
 
@@ -883,6 +897,10 @@ export async function getPosts(
 
         academicYear:
           post.academic_year ??
+          null,
+
+        lessonId:
+          post.lesson_id ??
           null,
 
         // =============================================

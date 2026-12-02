@@ -65,6 +65,11 @@ interface AcademicSubject {
   module_id: string;
 }
 
+interface AcademicLesson {
+  id: string;
+  title: string;
+}
+
 // =====================================================
 // Post Types
 // =====================================================
@@ -145,6 +150,9 @@ export default function AcademicComposer({
 
   const [modules, setModules] = useState<AcademicModule[]>([]);
   const [subjects, setSubjects] = useState<AcademicSubject[]>([]);
+  const [lessons, setLessons] = useState<AcademicLesson[]>([]);
+  const [selectedLessonId, setSelectedLessonId] = useState("");
+  const [loadingLessons, setLoadingLessons] = useState(false);
   const [loadingAcademicData, setLoadingAcademicData] = useState(false);
 
   // ===================================================
@@ -455,6 +463,54 @@ export default function AcademicComposer({
   }, [semesterId, semesterValid]);
 
   // ===================================================
+  // Load Lessons of Selected Subject
+  // ===================================================
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadLessons() {
+      setLessons([]);
+      setSelectedLessonId("");
+
+      if (!subjectId) {
+        setLoadingLessons(false);
+        return;
+      }
+
+      setLoadingLessons(true);
+
+      try {
+        const { data, error } = await supabase
+          .from("lessons")
+          .select("id, title")
+          .eq("subject_id", subjectId)
+          .order("title", { ascending: true });
+
+        if (error) throw error;
+        if (cancelled) return;
+
+        setLessons((data ?? []) as AcademicLesson[]);
+      } catch (error) {
+        console.error("LOAD LESSONS ERROR:", error);
+        if (cancelled) return;
+
+        setLessons([]);
+        setMessage("تعذر تحميل دروس هذا المقياس.");
+        setMessageType("error");
+      } finally {
+        if (!cancelled) setLoadingLessons(false);
+      }
+    }
+
+    void loadLessons();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [subjectId]);
+
+  // ===================================================
   // Subject Selection
   // ===================================================
 
@@ -464,6 +520,8 @@ export default function AcademicComposer({
     const selectedId = event.target.value;
 
     setSubjectId(selectedId);
+    setSelectedLessonId("");
+    setLessons([]);
 
     const selectedSubject = subjects.find(
       (subject) => subject.id === selectedId
@@ -539,6 +597,8 @@ export default function AcademicComposer({
   function resetForm() {
     setSubjectId("");
     setSubjectName("");
+    setSelectedLessonId("");
+    setLessons([]);
     setLessonTitle("");
     setTeacherName("");
     setAcademicYear("2025/2026");
@@ -616,6 +676,15 @@ export default function AcademicComposer({
       return;
     }
 
+    if (
+      (academicType === "summary" || academicType === "exam") &&
+      !selectedLessonId
+    ) {
+      setMessage("اختر الدرس المرتبط بهذا المحتوى.");
+      setMessageType("error");
+      return;
+    }
+
     if (!cleanTeacherName) {
       setMessage("أدخل اسم الأستاذ أولًا.");
       setMessageType("error");
@@ -648,6 +717,7 @@ export default function AcademicComposer({
         audienceType: "semester",
         academicType,
         subjectId,
+        lessonId: selectedLessonId || null,
         lessonTitle:
           academicType === "lesson"
             ? cleanLessonTitle
@@ -1089,6 +1159,50 @@ export default function AcademicComposer({
                 </span>
               </div>
             </div>
+
+            {/* Related Lesson */}
+
+            {(academicType === "summary" || academicType === "exam") && (
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-slate-800">
+                  الدرس المرتبط
+                </label>
+
+                <div className="relative">
+                  <BookOpen
+                    size={17}
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+
+                  <select
+                    value={selectedLessonId}
+                    onChange={(event) => setSelectedLessonId(event.target.value)}
+                    disabled={formDisabled || loadingLessons || !subjectId}
+                    className="h-12 w-full appearance-none rounded-xl border border-slate-200 bg-white px-10 pr-11 text-sm font-medium text-slate-800 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <option value="">
+                      {!subjectId
+                        ? "اختر المقياس أولًا"
+                        : loadingLessons
+                          ? "جارٍ تحميل الدروس..."
+                          : lessons.length
+                            ? "اختر الدرس المرتبط"
+                            : "لا توجد دروس لهذا المقياس"}
+                    </option>
+
+                    {lessons.map((lesson) => (
+                      <option key={lesson.id} value={lesson.id}>
+                        {lesson.title}
+                      </option>
+                    ))}
+                  </select>
+
+                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                    ▾
+                  </span>
+                </div>
+              </div>
+            )}
 
             {/* Lesson Title */}
 
@@ -1645,7 +1759,11 @@ export default function AcademicComposer({
               !content.trim() ||
               !subjectId ||
               !teacherName.trim() ||
-              (academicType === "lesson" && !lessonTitle.trim())
+              (academicType === "lesson" && !lessonTitle.trim()) ||
+              (
+                (academicType === "summary" || academicType === "exam") &&
+                !selectedLessonId
+              )
             }
             className="
               inline-flex
