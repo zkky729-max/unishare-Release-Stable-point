@@ -17,6 +17,7 @@ import {
 import AcademicComposer from "../../posts/components/AcademicComposer";
 import PostActions from "../../posts/components/PostActions";
 import CommentsList from "../../posts/comments/components/CommentsList";
+import { useAuth } from "../../auth/context/useAuth";
 
 import { getPosts } from "../../posts/api/getPosts";
 import { toggleLike } from "../../posts/api/toggleLike";
@@ -51,6 +52,7 @@ export default function SemesterPostsSection({
   onError,
   onCountChange,
 }: SemesterPostsSectionProps) {
+  const { user, loading } = useAuth();
   const [posts, setPosts] = useState<Post[]>([]);
   const [postsLoading, setPostsLoading] = useState(false);
   const [activeFilter, setActiveFilter] = useState<ContentFilter>("all");
@@ -71,6 +73,14 @@ export default function SemesterPostsSection({
   // ====================================================
 
   const refreshPosts = useCallback(async () => {
+    if (loading) return;
+
+    if (!user) {
+      setPosts([]);
+      setPostsLoading(false);
+      onCountChangeRef.current?.(0);
+      return;
+    }
     if (!semesterId) {
       setPosts([]);
       onCountChangeRef.current?.(0);
@@ -93,7 +103,7 @@ export default function SemesterPostsSection({
     } finally {
       setPostsLoading(false);
     }
-  }, [semesterId]);
+  }, [semesterId, user, loading]);
 
   useEffect(() => {
     void refreshPosts();
@@ -242,6 +252,8 @@ export default function SemesterPostsSection({
   };
 
   // ====================================================
+  if (loading || !user) return null;
+
   // Render
   // ====================================================
 

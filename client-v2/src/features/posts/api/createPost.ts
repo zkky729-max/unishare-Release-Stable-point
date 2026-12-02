@@ -192,7 +192,7 @@ export async function createPost({
 
   const canPublishAcademic =
     profile.role === "admin" ||
-    profile.role === "teacher";
+    profile.role === "professor";
 
   if (isAcademicPost && !canPublishAcademic) {
     throw new Error(
