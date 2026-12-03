@@ -173,6 +173,23 @@ export default function AcademicComposer({
 
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const pdfInputRef = useRef<HTMLInputElement | null>(null);
+  const contentTextareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  // ===================================================
+  // Auto-resize Academic Content
+  // ===================================================
+
+  useEffect(() => {
+    const textarea = contentTextareaRef.current;
+
+    if (!textarea) {
+      return;
+    }
+
+    // Reset height first so the textarea can shrink when content is deleted.
+    textarea.style.height = "auto";
+    textarea.style.height = `${textarea.scrollHeight}px`;
+  }, [content]);
 
   // ===================================================
   // Validate Semester
@@ -1479,10 +1496,11 @@ export default function AcademicComposer({
           </div>
 
           <textarea
+            ref={contentTextareaRef}
             value={content}
             onChange={(event) => setContent(event.target.value)}
             disabled={formDisabled}
-            rows={6}
+            rows={10}
             maxLength={10000}
             placeholder={
               academicType === "lesson"
@@ -1494,9 +1512,11 @@ export default function AcademicComposer({
                     : "اكتب موضوع البحث أو المناقشة الأكاديمية والأفكار التي تريد طرحها..."
             }
             className="
-              min-h-[150px]
+              min-h-[240px]
+              sm:min-h-[280px]
               w-full
-              resize-y
+              resize-none
+              overflow-hidden
               rounded-2xl
               border
               border-slate-200
