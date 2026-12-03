@@ -10,6 +10,7 @@ import {
 
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -66,6 +67,23 @@ export default function LessonDetailsPage() {
   const [isAuthenticated, setIsAuthenticated] =
     useState(false);
 
+  // =====================================================
+  // LESSON CONTENT EXPANSION
+  // =====================================================
+
+  const lessonContentRef =
+    useRef<HTMLDivElement>(null);
+
+  const [isContentExpanded, setIsContentExpanded] =
+    useState(false);
+
+  const [canExpandContent, setCanExpandContent] =
+    useState(false);
+
+  // =====================================================
+  // LOAD LESSON
+  // =====================================================
+
   useEffect(() => {
     if (!id) {
       setError("معرف الدرس غير موجود.");
@@ -120,6 +138,56 @@ export default function LessonDetailsPage() {
   }, [id]);
 
   // =====================================================
+  // RESET CONTENT EXPANSION WHEN LESSON CHANGES
+  // =====================================================
+
+  useEffect(() => {
+    setIsContentExpanded(false);
+    setCanExpandContent(false);
+  }, [lesson?.id]);
+
+  // =====================================================
+  // MEASURE LESSON CONTENT HEIGHT
+  // =====================================================
+
+  useEffect(() => {
+    const element = lessonContentRef.current;
+
+    if (element === null || isContentExpanded) {
+      return;
+    }
+
+    const checkContentHeight = () => {
+      const currentElement =
+        lessonContentRef.current;
+
+      if (currentElement === null) {
+        return;
+      }
+
+      setCanExpandContent(
+        currentElement.scrollHeight >
+        currentElement.clientHeight + 2
+      );
+    };
+
+    checkContentHeight();
+
+    const observer = new ResizeObserver(
+      checkContentHeight
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [
+    lesson?.content,
+    isContentExpanded,
+  ]);
+
+  // =====================================================
   // LOAD POSTS LINKED TO THIS LESSON
   // =====================================================
 
@@ -165,6 +233,10 @@ export default function LessonDetailsPage() {
     };
   }, [lesson?.id]);
 
+  // =====================================================
+  // NAVIGATION
+  // =====================================================
+
   function handleBack() {
     if (lesson?.subject_id) {
       navigate(
@@ -179,6 +251,10 @@ export default function LessonDetailsPage() {
   function handleLogin() {
     navigate("/login");
   }
+
+  // =====================================================
+  // LOADING
+  // =====================================================
 
   if (loading) {
     return (
@@ -431,9 +507,49 @@ export default function LessonDetailsPage() {
               {lesson.content ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-6">
 
-                  <div className="whitespace-pre-wrap text-base leading-8 text-slate-700">
+                  {/* Lesson Text */}
+
+                  <div
+                    ref={lessonContentRef}
+                    className={`
+                      whitespace-pre-wrap
+                      break-words
+                      text-base
+                      leading-8
+                      text-slate-700
+                      ${!isContentExpanded ? "line-clamp-5" : ""}
+                    `}
+                  >
                     {lesson.content}
                   </div>
+
+                  {/* Expand / Collapse */}
+
+                  {canExpandContent && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setIsContentExpanded(
+                          previous => !previous
+                        )
+                      }
+                      className="
+                        mt-3
+                        text-sm
+                        font-bold
+                        text-blue-600
+                        transition
+                        hover:text-blue-800
+                        focus:outline-none
+                        focus-visible:underline
+                      "
+                      aria-expanded={isContentExpanded}
+                    >
+                      {isContentExpanded
+                        ? "عرض أقل"
+                        : "عرض المزيد"}
+                    </button>
+                  )}
 
                 </div>
               ) : (
