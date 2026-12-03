@@ -1,3 +1,4 @@
+
 import {
   FileText,
   Image as ImageIcon,
@@ -71,6 +72,13 @@ export default function PostCard({
     useState(post.content || "");
 
   const [isDeleted, setIsDeleted] =
+    useState(false);
+
+  // ===================================================
+  // Content Expansion
+  // ===================================================
+
+  const [isContentExpanded, setIsContentExpanded] =
     useState(false);
 
   // ===================================================
@@ -176,7 +184,12 @@ export default function PostCard({
         handleKeyDown
       );
     };
-  }, [selectedImageIndex, closeImage, showNextImage, showPreviousImage]);
+  }, [
+    selectedImageIndex,
+    closeImage,
+    showNextImage,
+    showPreviousImage,
+  ]);
 
   // ===================================================
   // Edit
@@ -216,6 +229,8 @@ export default function PostCard({
       setCurrentContent(
         trimmedContent
       );
+
+      setIsContentExpanded(false);
 
       setIsEditing(false);
     } catch (error) {
@@ -776,18 +791,45 @@ export default function PostCard({
           </div>
         ) : (
           currentContent && (
-            <div
-              className="
-                whitespace-pre-wrap
-                break-words
-                px-4
-                pb-4
-                text-[15px]
-                leading-7
-                text-slate-800
-              "
-            >
-              {currentContent}
+            <div className="px-4 pb-4">
+              <div
+                className={`
+                  whitespace-pre-wrap
+                  break-words
+                  text-[15px]
+                  leading-7
+                  text-slate-800
+                  ${!isContentExpanded ? "line-clamp-5" : ""}
+                `}
+              >
+                {currentContent}
+              </div>
+
+              {currentContent.length > 350 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setIsContentExpanded(
+                      previous => !previous
+                    )
+                  }
+                  className="
+                    mt-2
+                    text-sm
+                    font-bold
+                    text-blue-600
+                    transition
+                    hover:text-blue-800
+                    focus:outline-none
+                    focus-visible:underline
+                  "
+                  aria-expanded={isContentExpanded}
+                >
+                  {isContentExpanded
+                    ? "عرض أقل"
+                    : "عرض المزيد"}
+                </button>
+              )}
             </div>
           )
         )}
