@@ -1491,7 +1491,7 @@ export default function AcademicComposer({
             </div>
 
             <span className="shrink-0 text-xs text-slate-400">
-              {content.length} / 10000
+              {content.length} / 100000
             </span>
           </div>
 
@@ -1501,7 +1501,7 @@ export default function AcademicComposer({
             onChange={(event) => setContent(event.target.value)}
             disabled={formDisabled}
             rows={10}
-            maxLength={10000}
+            maxLength={100000}
             placeholder={
               academicType === "lesson"
                 ? "اكتب الدرس أو المحاضرة أو أهم المعلومات التي تريد مشاركتها..."

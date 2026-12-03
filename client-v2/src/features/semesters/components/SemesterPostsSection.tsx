@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useRef, useMemo, useState } from "react";
 
 import {
@@ -476,6 +477,7 @@ function SemesterPostCard({
 }) {
   const [showComments, setShowComments] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
+  const [isContentExpanded, setIsContentExpanded] = useState(false);
 
   const typeConfig: Record<string, AcademicCardConfig> = {
     lesson: {
@@ -628,9 +630,45 @@ function SemesterPostCard({
             </div>
           </div>
 
-          <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-8 text-slate-200 sm:text-[15px]">
-            {post.content}
-          </p>
+          {/* Post Content: Show More / Show Less */}
+
+          <div className="mt-4">
+            <div
+              className={`
+                whitespace-pre-wrap
+                break-words
+                text-sm
+                leading-8
+                text-slate-200
+                sm:text-[15px]
+                ${!isContentExpanded ? "line-clamp-5" : ""}
+              `}
+            >
+              {post.content}
+            </div>
+
+            {post.content.length > 350 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setIsContentExpanded((previous) => !previous)
+                }
+                className="
+                  mt-2
+                  text-sm
+                  font-bold
+                  text-cyan-300
+                  transition
+                  hover:text-cyan-200
+                  focus:outline-none
+                  focus-visible:underline
+                "
+                aria-expanded={isContentExpanded}
+              >
+                {isContentExpanded ? "عرض أقل" : "عرض المزيد"}
+              </button>
+            )}
+          </div>
         </div>
 
         {post.images_urls && post.images_urls.length > 0 && (
